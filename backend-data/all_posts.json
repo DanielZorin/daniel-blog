@@ -862,5 +862,41 @@
         "title": "Senegal, Gambia, Cabo Verde travel guide",
         "name": "guide-senegal",
         "language": "en"
+    },
+	"ru-guide-albania": {
+        "date": "08/19/2024",
+        "title": "Албания - цена вопроса",
+        "name": "guide-albania",
+        "language": "ru"
+    },
+	"en-guide-albania": {
+        "date": "08/19/2024",
+        "title": "Albania travel guide",
+        "name": "guide-albania",
+        "language": "en"
+    },
+	"ru-guide-portugal": {
+        "date": "08/13/2024",
+        "title": "Португалия - цена вопроса",
+        "name": "guide-portugal",
+        "language": "ru"
+    },
+	"en-guide-portugal": {
+        "date": "08/13/2024",
+        "title": "Portugal travel guide",
+        "name": "guide-portugal",
+        "language": "en"
+    },
+	"ru-new-year-2024": {
+        "date": "12/31/2024",
+        "name": "new-year-2024",
+        "title": "Итоги 2024 года",
+        "language": "ru"
+    },
+	"en-new-year-2024": {
+        "date": "12/31/2024",
+        "name": "new-year-2024",
+        "title": "Review of year 2024",
+        "language": "en"
     }
 }

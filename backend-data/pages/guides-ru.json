@@ -4,6 +4,7 @@
       "name": "Европа",
       "image": "https://live.staticflickr.com/65535/53946366214_b436ab5ede_o.jpg",
       "countries": [
+		{"name": "Албания", "link": "post/guide-albania"},
         {"name": "Австрия", "link": "post/guide-austria"},
         {"name": "БеНеЛюкс", "link": "post/guide-benelux"},
         {"name": "Великобритания", "link": "post/guide-uk"},
@@ -13,6 +14,7 @@
         {"name": "Ирландия", "link": "post/guide-ireland"},
         {"name": "Испания", "link": "post/guide-spain"},
         {"name": "Италия", "link": "post/guide-italy"},
+		{"name": "Португалия", "link": "post/guide-portugal"},
         {"name": "Румыния", "link": "post/guide-romania"},
         {"name": "Франция", "link": "post/guide-france"}
       ]
