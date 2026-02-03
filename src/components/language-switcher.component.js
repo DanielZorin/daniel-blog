@@ -1,7 +1,6 @@
 import React from 'react'
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import './header.style.scss'
-import useLanguage from '../redux/use-language';
 
 function LanguageSwitcher() {
     const navigate = useNavigate();
@@ -25,13 +24,13 @@ function LanguageSwitcher() {
     }
 
     return (
-        <div align="right">
-            <Link className="menuLink" to={langLink("en")} onClick={(e) => switchToLanguage('en', e)}>
-                EN
+        <div className="lang-switcher-wrap" style={{ textAlign: 'right' }}>
+            <Link className="menuLink lang-flag" to={langLink("en")} onClick={(e) => switchToLanguage('en', e)} aria-label="English" title="English">
+                <img src="https://flagcdn.com/w40/gb.png" alt="" width="24" height="18" className="lang-flag-img" />
             </Link>
-            {' | '}
-            <Link className="menuLink" to={langLink("ru")} onClick={(e) => switchToLanguage('ru', e)}>
-                RU
+            <span className="lang-sep" aria-hidden="true"> </span>
+            <Link className="menuLink lang-flag" to={langLink("ru")} onClick={(e) => switchToLanguage('ru', e)} aria-label="Русский" title="Русский">
+                <img src="https://flagcdn.com/w40/ru.png" alt="" width="24" height="18" className="lang-flag-img" />
             </Link>
         </div>
     );

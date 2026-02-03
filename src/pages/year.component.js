@@ -31,8 +31,8 @@ const YearPage = () => {
             <div className="tripCard">
               {entry.link ? (
                 <Link to={"../" + entry.link}>
-                  <img alt={entry.name} src={entry.preview} class="tripImage" />
-                  <div class="tripName">{entry.name}</div>
+                  <img alt={entry.name} src={entry.preview} className="tripImage" />
+                  <div className="tripName">{entry.name}</div>
                 </Link>
               ) : (
                 <>

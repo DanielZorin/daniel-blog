@@ -46,32 +46,30 @@ function Layout() {
     <div className="App">
       <Header />
       <div className="flex flex-col md:flex-row w-full">
-        <div className="md:w-4/5 flex flex-col pl-6 pr-6 pt-6">
+        <div className="layout-main md:w-4/5 flex flex-col pl-6 pr-6 pt-6">
           <Outlet />
         </div>
         {isMobile ? (
-          // Display below main content on mobile
-          <div className="md:hidden flex flex-col items-start w-full border-t-[2px] min-h-screen mt-4">
-            <div className="border-b-[2px] w-full p-4">
+          <div className="layout-sidebar md:hidden flex flex-col items-start w-full min-h-screen mt-4">
+            <div className="sidebar-section w-full p-4">
               <SearchBox />
             </div>
-            <div className="border-b-[2px] w-full p-4">
+            <div className="sidebar-section w-full p-4">
               <Contacts />
             </div>
-            <div className="border-b-[2px] w-full p-4">
+            <div className="sidebar-section w-full p-4">
               <Plans />
             </div>
           </div>
         ) : (
-          // Display on the right for larger screens
-          <div className="hidden md:flex flex-col items-start w-1/5 border-l-[2px] min-h-screen mt-4">
-            <div className="border-b-[2px] w-full p-4">
+          <div className="layout-sidebar hidden md:flex flex-col items-start w-1/5 min-h-screen mt-4">
+            <div className="sidebar-section w-full p-4">
               <SearchBox />
             </div>
-            <div className="border-b-[2px] w-full p-4">
+            <div className="sidebar-section w-full p-4">
               <Contacts />
             </div>
-            <div className="border-b-[2px] w-full p-4">
+            <div className="sidebar-section w-full p-4">
               <Plans />
             </div>
           </div>

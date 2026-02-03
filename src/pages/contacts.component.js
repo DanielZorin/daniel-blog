@@ -6,7 +6,8 @@ const Contacts = () => {
   const { language: lang } = useLanguage();
 
   return (
-    <div className="flex flex-col">
+    <div className="sidebar-contacts flex flex-col">
+      <div className="sidebar-section-title">{lang === "ru" ? "Контакты" : "Contacts"}</div>
       <link
         rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
@@ -14,7 +15,7 @@ const Contacts = () => {
 
       <a
         href={
-          lang == "ru"
+          lang === "ru"
             ? "https://juan.livejournal.com/"
             : "https://juan-sintierra.livejournal.com/"
         }

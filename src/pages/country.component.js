@@ -32,12 +32,12 @@ const CountryPage = () => {
             <div className="tripCard">
               {entry.link ? (
                 <a href={"../" + entry.link}>
-                  <img src={entry.preview} width="200px" alt="" />
-                  <div class="tripName">{entry.name}</div>
+                  <img src={entry.preview} alt={entry.name} className="tripImage" />
+                  <div className="tripName">{entry.name}</div>
                 </a>
               ) : (
                 <>
-                  <img src={entry.preview} width="200px" alt="" />
+                  <img src={entry.preview} alt={entry.name} className="tripImage" />
                   <div class="tripNameFuture">{entry.name}</div>
                 </>
               )}

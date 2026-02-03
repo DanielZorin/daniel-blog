@@ -1,38 +1,64 @@
 .gridDisplay {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
 }
 
 @media screen and (max-width: 64em) {
-    .gridDisplay {
-        display: block;
-    }
+  .gridDisplay {
+    display: block;
+  }
 }
 
 .tripCard {
-    margin: 5px;
-    padding: 2px;
-    display: block;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
 
-    a {
-        text-decoration: none;
-    }
+  a {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+  }
+
+  > a,
+  > div {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+  }
 }
 
 .tripImage {
-    max-width: 200px;
-    max-height: 140px;
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+  flex-shrink: 0;
 }
 
-.tripName {
-    color: #242221;
-    font-weight: 500;
-    -webkit-transition: -webkit-transform 0.2s;
-    transition: transform 0.2s;
-    text-decoration: none;
-    position: relative;
+.tripName,
+.tripNameFuture {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 0.5rem 0.25rem 0;
+  color: var(--color-text, #242221);
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.tripNameFuture {
+  color: var(--color-text-muted, #64748b);
 }
 
 .tripCard:hover .tripName {
-    color: red
+  color: var(--color-accent, #2563eb);
 }

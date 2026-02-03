@@ -16,10 +16,10 @@ export function SearchBox() {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="flex">
+    <form onSubmit={handleSubmit} className="searchBox flex">
       <input
         type="text"
-        className="border-[1px] flex-grow min-w-0"
+        className="search-input flex-grow min-w-0"
         value={search}
         onChange={(e) => setSearch(e.target.value)}
         placeholder={lang === "ru" ? "Поиск…" : "Search…"}

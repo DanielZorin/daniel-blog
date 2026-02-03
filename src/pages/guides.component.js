@@ -16,7 +16,7 @@ const fetchLocalFile = async (language) => {
 const CountryLink = ({ country }) => (
   <div>
     ●&nbsp;
-    <a href={country.link} className="underline">
+    <a href={country.link} className="tripLink underline">
       {country.name}
     </a>
     {

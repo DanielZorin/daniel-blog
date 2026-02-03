@@ -12,36 +12,36 @@ function Header() {
   };
 
   return (
-    <>
+    <header className="site-header">
       <LanguageSwitcher />
-      <nav className="border-b-[2px] flex flex-col md:flex-row w-full">
-        <div className="flex items-center justify-center border-[2px] w-full md:w-1/5">
+      <nav className="nav-main">
+        <div className="nav-item">
           <Link className="menuLink" to={addLang("/")}>
-            {language === "ru" ? "Главная" : "Home"}
+            {language === "ru" ? "ГЛАВНАЯ" : "HOME"}
           </Link>
         </div>
-        <div className="flex items-center justify-center border-[2px] w-full md:w-1/5">
+        <div className="nav-item">
           <Link className="menuLink" to={addLang("/history")}>
-            {language === "ru" ? "Хронология" : "History"}
+            {language === "ru" ? "ХРОНОЛОГИЯ" : "HISTORY"}
           </Link>
         </div>
-        <div className="flex items-center justify-center border-[2px] w-full md:w-1/5">
+        <div className="nav-item">
           <Link className="menuLink" to={addLang("/list")}>
-            {language === "ru" ? "Страны" : "Countries"}
+            {language === "ru" ? "СТРАНЫ" : "COUNTRIES"}
           </Link>
         </div>
-        <div className="flex items-center justify-center border-[2px] w-full md:w-1/5">
+        <div className="nav-item">
           <Link className="menuLink" to={addLang("/guides")}>
-            {language === "ru" ? "Обзоры" : "Guides"}
+            {language === "ru" ? "ОБЗОРЫ" : "GUIDES"}
           </Link>
         </div>
-        <div className="flex items-center justify-center border-[2px] w-full md:w-1/5">
+        <div className="nav-item">
           <Link className="menuLink" to={addLang("/stats")}>
-            {language === "ru" ? "Статистика" : "Stats"}
+            {language === "ru" ? "СТАТИСТИКА" : "STATS"}
           </Link>
         </div>
       </nav>
-    </>
+    </header>
   );
 }
 

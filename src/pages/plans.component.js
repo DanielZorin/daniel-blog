@@ -15,17 +15,14 @@ const Plans = () => {
   if (isLoading || isFetching) return <LoadingContainer />;
   if (!data) return <></>;
   return (
-    <>
-      <div>
-        {language === "ru" ? "Планы" : "Plans"}
+    <div className="sidebar-plans">
+      <div className="sidebar-section-title">{language === "ru" ? "Планы" : "Plans"}</div>
+      <div className="text-sm text-slate-600 leading-relaxed space-y-1">
         {data.map((entry, i) => (
-          <div key={`plan-${i}`}>
-            {entry}
-            <br />
-          </div>
+          <div key={`plan-${i}`}>{entry}</div>
         ))}
       </div>
-    </>
+    </div>
   );
 };
 

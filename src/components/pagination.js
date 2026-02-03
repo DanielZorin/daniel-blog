@@ -41,7 +41,10 @@ export function Pagination({
   }
 
   const handlePageClick = (pageNumber) => {
-    if (typeof pageNumber === 'number') setCurrentPage(pageNumber)
+    if (typeof pageNumber === 'number') {
+      setCurrentPage(pageNumber)
+      window.scrollTo(0, 0)
+    }
   }
 
   if (totalItems === 0) return <></>
@@ -49,26 +52,26 @@ export function Pagination({
   const pageNumbers = generatePageNumbers()
 
   return (
-    <div className="flex justify-end pt-7">
+    <div className="flex justify-end pt-7 pb-12">
       {pageNumbers.length > 1 && (
         <div className="flex items-center">
           <button
             onClick={() => handlePageClick(currentPage - 1)}
-            className="hover:bg-neutral-100 disabled:hover:bg-white focus-visible:ring focus-visible:ring-purple-410 focus:outline-none rounded-tl-[3px] rounded-bl-[3px]"
+            className="pagination-nav hover:bg-slate-100 disabled:opacity-50 disabled:hover:bg-transparent focus:outline-none focus:ring-2 focus:ring-blue-500/30 rounded-l border border-slate-300 bg-white"
             disabled={currentPage === 1}
           >
             <img src={ScrollLeft} alt="" />
           </button>
-          <div>
+          <div className="flex">
             {pageNumbers.map((pageNumber, index) => (
               <button
                 key={index}
                 onClick={() => handlePageClick(pageNumber)}
-                className={`py-[7px] px-[10px] text-xs border border-neutral-400 first:border-l-0 last:border-r-0 shadow-sm disabled:hover:bg-white focus-visible:ring focus-visible:ring-purple-410 focus-visible:outline-none
+                className={`pagination-page py-[7px] px-[10px] text-xs border border-slate-300 border-l-0 first:border-l focus:outline-none focus:ring-2 focus:ring-blue-500/30
                 ${
                   pageNumber === currentPage
-                    ? 'bg-primary-700 text-neutral-300 border-primary-800 focus:ring-0'
-                    : 'text-neutral-800 hover:bg-neutral-100'
+                    ? 'bg-blue-600 text-white border-blue-600 font-semibold'
+                    : 'bg-white text-slate-700 hover:bg-slate-50'
                 }`}
                 disabled={pageNumber === '...'}
               >
@@ -78,7 +81,7 @@ export function Pagination({
           </div>
           <button
             onClick={() => handlePageClick(currentPage + 1)}
-            className="hover:bg-neutral-100 disabled:hover:bg-white focus-visible:ring focus-visible:ring-purple-410 focus-visible:outline-none rounded-tr-[3px] rounded-br-[3px]"
+            className="pagination-nav hover:bg-slate-100 disabled:opacity-50 disabled:hover:bg-transparent focus:outline-none focus:ring-2 focus:ring-blue-500/30 rounded-r border border-slate-300 border-l-0 bg-white"
             disabled={currentPage === totalPages}
           >
             <img src={ScrollRight} alt="" />

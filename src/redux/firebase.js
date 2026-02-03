@@ -7,7 +7,6 @@ import {
   orderByChild,
   query,
   limitToLast,
-  endAt,
 } from "firebase/database";
 // TODO: Add SDKs for Firebase products that you want to use
 // https://firebase.google.com/docs/web/setup#available-libraries
@@ -42,46 +41,18 @@ export const firebaseFetchPostFeed = async (lang, page, per_page = 10) => {
   const postsRef = ref(database, `${lang}/posts`);
 
   try {
-    let startDate = null;
+    // Fetch enough posts for all pages up to current (endAt is inclusive, so we slice client-side to avoid duplicates)
+    const limit = page * per_page;
+    const snapshot = await get(
+      query(postsRef, orderByChild("date"), limitToLast(limit))
+    );
+    const allPagePosts = snapshot.val() || {};
+    const sorted = Object.entries(allPagePosts)
+      .map(([id, data]) => ({ id, ...data }))
+      .sort((a, b) => new Date(b.date) - new Date(a.date));
 
-    if (page > 1) {
-      // Fetch the previous pages snapshot to determine the start date for the current page
-      const previousPageSnapshot = await get(
-        query(
-          postsRef,
-          orderByChild("date"),
-          limitToLast((page - 1) * per_page)
-        )
-      );
-
-      const previousPagePosts = previousPageSnapshot.val() || {};
-      const sortedPreviousPagePosts = Object.values(previousPagePosts).sort(
-        (a, b) => new Date(b.date) - new Date(a.date)
-      );
-      if (sortedPreviousPagePosts.length > 0) {
-        startDate =
-          sortedPreviousPagePosts[sortedPreviousPagePosts.length - 1].date;
-      }
-    }
-
-    // Fetch the current page posts based on the start date
-    const currentPageQuery = startDate
-      ? query(
-          postsRef,
-          orderByChild("date"),
-          endAt(startDate),
-          limitToLast(per_page)
-        )
-      : query(postsRef, orderByChild("date"), limitToLast(per_page));
-
-    const currentPageSnapshot = await get(currentPageQuery);
-    const currentPagePosts = currentPageSnapshot.val() || {};
-    const posts = Object.entries(currentPagePosts)
-      .map(([id, data]) => ({
-        id,
-        ...data,
-      }))
-      .sort((a, b) => new Date(b.date) - new Date(a.date)); // Ensure the posts are sorted in reverse order
+    const start = (page - 1) * per_page;
+    const posts = sorted.slice(start, start + per_page);
 
     return {
       totalPosts,

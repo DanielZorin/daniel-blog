@@ -81,13 +81,13 @@ const SearchPage = () => {
 
   return (
     <div className="search-results">
-      <h1 className="text-2xl font-bold mb-4">
+      <h1 className="text-2xl font-bold mb-4 text-slate-800">
         {language === "ru" ? "Поиск" : "Search"}
         {trimmedQuery && `: "${trimmedQuery}"`}
       </h1>
 
       {noQuery && (
-        <p className="text-gray-600">
+        <p className="text-slate-500">
           {language === "ru" ? "Введите запрос в поле поиска справа." : "Enter a query in the search box on the right."}
         </p>
       )}
@@ -101,13 +101,13 @@ const SearchPage = () => {
       {!noQuery && !noResults && (
         <ul className="space-y-4">
           {results.map((entry) => (
-            <li key={entry.id} className="border-[2px] p-3 flex flex-col">
+            <li key={entry.id} className="card p-4 flex flex-col">
               <p>
-                <Link className="tripLink text-[18px]" to={`/${language}/post/${postIdForUrl(entry.id, language)}`}>
+                <Link className="tripLink text-lg font-semibold" to={`/${language}/post/${postIdForUrl(entry.id, language)}`}>
                   {titleForLanguage(entry.title, language)}
                 </Link>
               </p>
-              {entry.date && <div className="text-[12px] text-gray-500">{entry.date}</div>}
+              {entry.date && <div className="text-xs text-slate-500 mt-0.5">{entry.date}</div>}
               <p
                 className="searchResultText mt-1"
                 dangerouslySetInnerHTML={{

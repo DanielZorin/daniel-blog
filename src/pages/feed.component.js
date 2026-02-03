@@ -28,16 +28,16 @@ const FeedPage = () => {
   if (isLoading || isFetching) return <LoadingContainer />;
 
   return (
-    <>
+    <div className="feed-page">
       {data.posts.map((post, j) => (
-        <div key={j} className="border-[2px] p-3 flex flex-col">
-          <div className="text-[20px]">
-            <Link to={`/${language}/post/${post.id}`}>{post.title}</Link>
+        <div key={j} className="card p-4 flex flex-col mb-4">
+          <div className="text-lg font-semibold">
+            <Link className="tripLink" to={`/${language}/post/${post.id}`}>{post.title}</Link>
           </div>
-          <div className="text-[12px]">{post.date}</div>
-          <div dangerouslySetInnerHTML={{ __html: post.preview.replace(/\n/g, "<br/>") }}></div>
-          <div>
-            <Link to={`/${language}/post/${post.id}`}>
+          <div className="text-xs text-slate-500 mt-0.5">{post.date}</div>
+          <div className="mt-2 text-slate-600 text-[0.9375rem] leading-relaxed" dangerouslySetInnerHTML={{ __html: post.preview.replace(/\n/g, "<br/>") }}></div>
+          <div className="mt-2">
+            <Link className="tripLink text-sm" to={`/${language}/post/${post.id}`}>
               {language === "en" ? "Read more..." : "Читать дальше..."}
             </Link>
           </div>
@@ -49,7 +49,7 @@ const FeedPage = () => {
         totalItems={totalPosts}
         setCurrentPage={setCurrentPage}
       />
-    </>
+    </div>
   );
 };
 
