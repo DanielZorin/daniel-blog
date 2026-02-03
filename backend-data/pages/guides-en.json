@@ -75,15 +75,13 @@
       ]
     },
     {
-	  "name": "Americas",
-	  "image": "https://live.staticflickr.com/65535/51257441144_56ca83cc2b_o.jpg",
+	  "name": "North America",
+	  "image": "https://live.staticflickr.com/65535/52090057207_141e3122c8_h.jpg",
 	  "countries": [
 		{"name": "United States", "link": "post/guide-usa"},
 		{"name": "Canada", "link": "post/guide-canada"},
 		{"name": "Mexico", "link": "post/guide-mexico"},
 		{"name": "Dominican Republic", "link": "post/guide-dominicana"},
-		{"name": "Brazil", "link": "post/guide-brazil"},
-		{"name": "Bolivia", "link": "post/guide-bolivia"},
 		{
 		  "name": "Central America",
 		  "link": "post/guide-panama",
@@ -94,6 +92,14 @@
 		  "link": "post/guide-caribbean",
 		  "additional_info": "Saint Kitts and Nevis, Antigua and Barbuda, Dominica, Saint Lucia, Barbados, Saint Vincent and the Grenadines, Grenada, Trinidad and Tobago, Bahamas, Jamaica, Haiti, Guadeloupe, Martinique, Sint Maarten, Saint Martin, US Virgin Islands, Puerto Rico, Curacao"
 		}
+	  ]
+	},
+	{
+	  "name": "South America",
+	  "image": "https://live.staticflickr.com/65535/51257441144_56ca83cc2b_o.jpg",
+	  "countries": [
+		{"name": "Bolivia", "link": "post/guide-bolivia"},
+		{"name": "Brazil", "link": "post/guide-brazil"}
 	  ]
 	},
 	{

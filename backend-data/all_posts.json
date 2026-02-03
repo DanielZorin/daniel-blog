@@ -898,5 +898,17 @@
         "name": "new-year-2024",
         "title": "Review of year 2024",
         "language": "en"
+    },
+	"ru-new-year-2025": {
+        "date": "12/31/2025",
+        "name": "new-year-2025",
+        "title": "Итоги 2025 года",
+        "language": "ru"
+    },
+	"en-new-year-2025": {
+        "date": "12/31/2025",
+        "name": "new-year-2025",
+        "title": "Review of year 2025",
+        "language": "en"
     }
 }

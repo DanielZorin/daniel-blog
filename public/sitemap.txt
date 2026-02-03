@@ -92,6 +92,7 @@ http://danielzorin.mywire.org/en/post/buenos-aires-c1-3
 http://danielzorin.mywire.org/en/post/buenos-aires-c10-11
 http://danielzorin.mywire.org/en/post/buenos-aires-c12-13
 http://danielzorin.mywire.org/en/post/buenos-aires-c14-15
+http://danielzorin.mywire.org/en/post/buenos-aires-c4-6
 http://danielzorin.mywire.org/en/post/buenos-aires-c7-9
 http://danielzorin.mywire.org/en/post/buenos-aires
 http://danielzorin.mywire.org/en/post/bulawayo
@@ -162,6 +163,8 @@ http://danielzorin.mywire.org/en/post/florence
 http://danielzorin.mywire.org/en/post/frankfurt
 http://danielzorin.mywire.org/en/post/galicia
 http://danielzorin.mywire.org/en/post/gambia
+http://danielzorin.mywire.org/en/post/gba-norte
+http://danielzorin.mywire.org/en/post/gba-sur
 http://danielzorin.mywire.org/en/post/gdansk
 http://danielzorin.mywire.org/en/post/georgia
 http://danielzorin.mywire.org/en/post/gibraltar
@@ -199,6 +202,7 @@ http://danielzorin.mywire.org/en/post/hungary2
 http://danielzorin.mywire.org/en/post/huy
 http://danielzorin.mywire.org/en/post/hyderabad
 http://danielzorin.mywire.org/en/post/iceland
+http://danielzorin.mywire.org/en/post/iguazu2025
 http://danielzorin.mywire.org/en/post/indonesia-1
 http://danielzorin.mywire.org/en/post/indonesia-2
 http://danielzorin.mywire.org/en/post/ireland
@@ -302,6 +306,7 @@ http://danielzorin.mywire.org/en/post/maldives
 http://danielzorin.mywire.org/en/post/malta
 http://danielzorin.mywire.org/en/post/malta2017
 http://danielzorin.mywire.org/en/post/mandalay
+http://danielzorin.mywire.org/en/post/mar-del-plata
 http://danielzorin.mywire.org/en/post/martinique
 http://danielzorin.mywire.org/en/post/mecca
 http://danielzorin.mywire.org/en/post/melbourne
@@ -391,6 +396,7 @@ http://danielzorin.mywire.org/en/post/portugal2024
 http://danielzorin.mywire.org/en/post/prague
 http://danielzorin.mywire.org/en/post/prague2009
 http://danielzorin.mywire.org/en/post/pskov
+http://danielzorin.mywire.org/en/post/puerto-madryn
 http://danielzorin.mywire.org/en/post/puerto-rico
 http://danielzorin.mywire.org/en/post/puschino2000
 http://danielzorin.mywire.org/en/post/pyatigorsk
@@ -432,6 +438,7 @@ http://danielzorin.mywire.org/en/post/san-marino2023
 http://danielzorin.mywire.org/en/post/sanliurfa
 http://danielzorin.mywire.org/en/post/santa-cruz
 http://danielzorin.mywire.org/en/post/santander
+http://danielzorin.mywire.org/en/post/santiago
 http://danielzorin.mywire.org/en/post/sao-paulo
 http://danielzorin.mywire.org/en/post/sao-paulo2021
 http://danielzorin.mywire.org/en/post/sao-paulo2024
@@ -551,6 +558,7 @@ http://danielzorin.mywire.org/en/post/vatican
 http://danielzorin.mywire.org/en/post/vatican2017
 http://danielzorin.mywire.org/en/post/velikie-luki
 http://danielzorin.mywire.org/en/post/venice
+http://danielzorin.mywire.org/en/post/viedma
 http://danielzorin.mywire.org/en/post/vienna
 http://danielzorin.mywire.org/en/post/vienna2
 http://danielzorin.mywire.org/en/post/vladikavkaz
@@ -663,6 +671,7 @@ http://danielzorin.mywire.org/en/post/buenos-aires-c1-3
 http://danielzorin.mywire.org/en/post/buenos-aires-c10-11
 http://danielzorin.mywire.org/en/post/buenos-aires-c12-13
 http://danielzorin.mywire.org/en/post/buenos-aires-c14-15
+http://danielzorin.mywire.org/en/post/buenos-aires-c4-6
 http://danielzorin.mywire.org/en/post/buenos-aires-c7-9
 http://danielzorin.mywire.org/en/post/buenos-aires
 http://danielzorin.mywire.org/en/post/bulawayo
@@ -733,6 +742,8 @@ http://danielzorin.mywire.org/en/post/florence
 http://danielzorin.mywire.org/en/post/frankfurt
 http://danielzorin.mywire.org/en/post/galicia
 http://danielzorin.mywire.org/en/post/gambia
+http://danielzorin.mywire.org/en/post/gba-norte
+http://danielzorin.mywire.org/en/post/gba-sur
 http://danielzorin.mywire.org/en/post/gdansk
 http://danielzorin.mywire.org/en/post/georgia
 http://danielzorin.mywire.org/en/post/gibraltar
@@ -770,6 +781,7 @@ http://danielzorin.mywire.org/en/post/hungary2
 http://danielzorin.mywire.org/en/post/huy
 http://danielzorin.mywire.org/en/post/hyderabad
 http://danielzorin.mywire.org/en/post/iceland
+http://danielzorin.mywire.org/en/post/iguazu2025
 http://danielzorin.mywire.org/en/post/indonesia-1
 http://danielzorin.mywire.org/en/post/indonesia-2
 http://danielzorin.mywire.org/en/post/ireland
@@ -873,6 +885,7 @@ http://danielzorin.mywire.org/en/post/maldives
 http://danielzorin.mywire.org/en/post/malta
 http://danielzorin.mywire.org/en/post/malta2017
 http://danielzorin.mywire.org/en/post/mandalay
+http://danielzorin.mywire.org/en/post/mar-del-plata
 http://danielzorin.mywire.org/en/post/martinique
 http://danielzorin.mywire.org/en/post/mecca
 http://danielzorin.mywire.org/en/post/melbourne
@@ -962,6 +975,7 @@ http://danielzorin.mywire.org/en/post/portugal2024
 http://danielzorin.mywire.org/en/post/prague
 http://danielzorin.mywire.org/en/post/prague2009
 http://danielzorin.mywire.org/en/post/pskov
+http://danielzorin.mywire.org/en/post/puerto-madryn
 http://danielzorin.mywire.org/en/post/puerto-rico
 http://danielzorin.mywire.org/en/post/puschino2000
 http://danielzorin.mywire.org/en/post/pyatigorsk
@@ -1003,6 +1017,7 @@ http://danielzorin.mywire.org/en/post/san-marino2023
 http://danielzorin.mywire.org/en/post/sanliurfa
 http://danielzorin.mywire.org/en/post/santa-cruz
 http://danielzorin.mywire.org/en/post/santander
+http://danielzorin.mywire.org/en/post/santiago
 http://danielzorin.mywire.org/en/post/sao-paulo
 http://danielzorin.mywire.org/en/post/sao-paulo2021
 http://danielzorin.mywire.org/en/post/sao-paulo2024
@@ -1122,6 +1137,7 @@ http://danielzorin.mywire.org/en/post/vatican
 http://danielzorin.mywire.org/en/post/vatican2017
 http://danielzorin.mywire.org/en/post/velikie-luki
 http://danielzorin.mywire.org/en/post/venice
+http://danielzorin.mywire.org/en/post/viedma
 http://danielzorin.mywire.org/en/post/vienna
 http://danielzorin.mywire.org/en/post/vienna2
 http://danielzorin.mywire.org/en/post/vladikavkaz
@@ -1295,6 +1311,8 @@ http://danielzorin.mywire.org/en/post/guide-portugal
 http://danielzorin.mywire.org/en/post/guide-portugal
 http://danielzorin.mywire.org/en/post/new-year-2024
 http://danielzorin.mywire.org/en/post/new-year-2024
+http://danielzorin.mywire.org/en/post/new-year-2025
+http://danielzorin.mywire.org/en/post/new-year-2025
 http://danielzorin.mywire.org/ru/post/
 http://danielzorin.mywire.org/ru/post/map
 http://danielzorin.mywire.org/ru/post/list
@@ -1389,6 +1407,7 @@ http://danielzorin.mywire.org/ru/post/buenos-aires-c1-3
 http://danielzorin.mywire.org/ru/post/buenos-aires-c10-11
 http://danielzorin.mywire.org/ru/post/buenos-aires-c12-13
 http://danielzorin.mywire.org/ru/post/buenos-aires-c14-15
+http://danielzorin.mywire.org/ru/post/buenos-aires-c4-6
 http://danielzorin.mywire.org/ru/post/buenos-aires-c7-9
 http://danielzorin.mywire.org/ru/post/buenos-aires
 http://danielzorin.mywire.org/ru/post/bulawayo
@@ -1459,6 +1478,8 @@ http://danielzorin.mywire.org/ru/post/florence
 http://danielzorin.mywire.org/ru/post/frankfurt
 http://danielzorin.mywire.org/ru/post/galicia
 http://danielzorin.mywire.org/ru/post/gambia
+http://danielzorin.mywire.org/ru/post/gba-norte
+http://danielzorin.mywire.org/ru/post/gba-sur
 http://danielzorin.mywire.org/ru/post/gdansk
 http://danielzorin.mywire.org/ru/post/georgia
 http://danielzorin.mywire.org/ru/post/gibraltar
@@ -1496,6 +1517,7 @@ http://danielzorin.mywire.org/ru/post/hungary2
 http://danielzorin.mywire.org/ru/post/huy
 http://danielzorin.mywire.org/ru/post/hyderabad
 http://danielzorin.mywire.org/ru/post/iceland
+http://danielzorin.mywire.org/ru/post/iguazu2025
 http://danielzorin.mywire.org/ru/post/indonesia-1
 http://danielzorin.mywire.org/ru/post/indonesia-2
 http://danielzorin.mywire.org/ru/post/ireland
@@ -1599,6 +1621,7 @@ http://danielzorin.mywire.org/ru/post/maldives
 http://danielzorin.mywire.org/ru/post/malta
 http://danielzorin.mywire.org/ru/post/malta2017
 http://danielzorin.mywire.org/ru/post/mandalay
+http://danielzorin.mywire.org/ru/post/mar-del-plata
 http://danielzorin.mywire.org/ru/post/martinique
 http://danielzorin.mywire.org/ru/post/mecca
 http://danielzorin.mywire.org/ru/post/melbourne
@@ -1688,6 +1711,7 @@ http://danielzorin.mywire.org/ru/post/portugal2024
 http://danielzorin.mywire.org/ru/post/prague
 http://danielzorin.mywire.org/ru/post/prague2009
 http://danielzorin.mywire.org/ru/post/pskov
+http://danielzorin.mywire.org/ru/post/puerto-madryn
 http://danielzorin.mywire.org/ru/post/puerto-rico
 http://danielzorin.mywire.org/ru/post/puschino2000
 http://danielzorin.mywire.org/ru/post/pyatigorsk
@@ -1729,6 +1753,7 @@ http://danielzorin.mywire.org/ru/post/san-marino2023
 http://danielzorin.mywire.org/ru/post/sanliurfa
 http://danielzorin.mywire.org/ru/post/santa-cruz
 http://danielzorin.mywire.org/ru/post/santander
+http://danielzorin.mywire.org/ru/post/santiago
 http://danielzorin.mywire.org/ru/post/sao-paulo
 http://danielzorin.mywire.org/ru/post/sao-paulo2021
 http://danielzorin.mywire.org/ru/post/sao-paulo2024
@@ -1848,6 +1873,7 @@ http://danielzorin.mywire.org/ru/post/vatican
 http://danielzorin.mywire.org/ru/post/vatican2017
 http://danielzorin.mywire.org/ru/post/velikie-luki
 http://danielzorin.mywire.org/ru/post/venice
+http://danielzorin.mywire.org/ru/post/viedma
 http://danielzorin.mywire.org/ru/post/vienna
 http://danielzorin.mywire.org/ru/post/vienna2
 http://danielzorin.mywire.org/ru/post/vladikavkaz
@@ -1960,6 +1986,7 @@ http://danielzorin.mywire.org/ru/post/buenos-aires-c1-3
 http://danielzorin.mywire.org/ru/post/buenos-aires-c10-11
 http://danielzorin.mywire.org/ru/post/buenos-aires-c12-13
 http://danielzorin.mywire.org/ru/post/buenos-aires-c14-15
+http://danielzorin.mywire.org/ru/post/buenos-aires-c4-6
 http://danielzorin.mywire.org/ru/post/buenos-aires-c7-9
 http://danielzorin.mywire.org/ru/post/buenos-aires
 http://danielzorin.mywire.org/ru/post/bulawayo
@@ -2030,6 +2057,8 @@ http://danielzorin.mywire.org/ru/post/florence
 http://danielzorin.mywire.org/ru/post/frankfurt
 http://danielzorin.mywire.org/ru/post/galicia
 http://danielzorin.mywire.org/ru/post/gambia
+http://danielzorin.mywire.org/ru/post/gba-norte
+http://danielzorin.mywire.org/ru/post/gba-sur
 http://danielzorin.mywire.org/ru/post/gdansk
 http://danielzorin.mywire.org/ru/post/georgia
 http://danielzorin.mywire.org/ru/post/gibraltar
@@ -2067,6 +2096,7 @@ http://danielzorin.mywire.org/ru/post/hungary2
 http://danielzorin.mywire.org/ru/post/huy
 http://danielzorin.mywire.org/ru/post/hyderabad
 http://danielzorin.mywire.org/ru/post/iceland
+http://danielzorin.mywire.org/ru/post/iguazu2025
 http://danielzorin.mywire.org/ru/post/indonesia-1
 http://danielzorin.mywire.org/ru/post/indonesia-2
 http://danielzorin.mywire.org/ru/post/ireland
@@ -2170,6 +2200,7 @@ http://danielzorin.mywire.org/ru/post/maldives
 http://danielzorin.mywire.org/ru/post/malta
 http://danielzorin.mywire.org/ru/post/malta2017
 http://danielzorin.mywire.org/ru/post/mandalay
+http://danielzorin.mywire.org/ru/post/mar-del-plata
 http://danielzorin.mywire.org/ru/post/martinique
 http://danielzorin.mywire.org/ru/post/mecca
 http://danielzorin.mywire.org/ru/post/melbourne
@@ -2259,6 +2290,7 @@ http://danielzorin.mywire.org/ru/post/portugal2024
 http://danielzorin.mywire.org/ru/post/prague
 http://danielzorin.mywire.org/ru/post/prague2009
 http://danielzorin.mywire.org/ru/post/pskov
+http://danielzorin.mywire.org/ru/post/puerto-madryn
 http://danielzorin.mywire.org/ru/post/puerto-rico
 http://danielzorin.mywire.org/ru/post/puschino2000
 http://danielzorin.mywire.org/ru/post/pyatigorsk
@@ -2300,6 +2332,7 @@ http://danielzorin.mywire.org/ru/post/san-marino2023
 http://danielzorin.mywire.org/ru/post/sanliurfa
 http://danielzorin.mywire.org/ru/post/santa-cruz
 http://danielzorin.mywire.org/ru/post/santander
+http://danielzorin.mywire.org/ru/post/santiago
 http://danielzorin.mywire.org/ru/post/sao-paulo
 http://danielzorin.mywire.org/ru/post/sao-paulo2021
 http://danielzorin.mywire.org/ru/post/sao-paulo2024
@@ -2419,6 +2452,7 @@ http://danielzorin.mywire.org/ru/post/vatican
 http://danielzorin.mywire.org/ru/post/vatican2017
 http://danielzorin.mywire.org/ru/post/velikie-luki
 http://danielzorin.mywire.org/ru/post/venice
+http://danielzorin.mywire.org/ru/post/viedma
 http://danielzorin.mywire.org/ru/post/vienna
 http://danielzorin.mywire.org/ru/post/vienna2
 http://danielzorin.mywire.org/ru/post/vladikavkaz
@@ -2592,3 +2626,5 @@ http://danielzorin.mywire.org/ru/post/guide-portugal
 http://danielzorin.mywire.org/ru/post/guide-portugal
 http://danielzorin.mywire.org/ru/post/new-year-2024
 http://danielzorin.mywire.org/ru/post/new-year-2024
+http://danielzorin.mywire.org/ru/post/new-year-2025
+http://danielzorin.mywire.org/ru/post/new-year-2025

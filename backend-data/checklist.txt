@@ -1,65 +1,20 @@
-Buenos Aires - 4 La Boca
-Buenos Aires - 4 La Boca-2
-Buenos Aires - 4 Barracas
-San Isidro
-Ramos Mejia
-Lomas de Zamora
+Bariloche
+Bariloche-Cerro Otto
+Bariloche-circuito chico
+Bariloche-Villa Catedral
+Bariloche-Colonia Suiza
+Cerro Tronador
+Dina Huapi
+El Bolson
+Lago Puelo
+Villa Traful
+Villa la Angostura
+Camino siete lagos
+San Martin de los Andes
+San Martin de los Andes-2
+Junin de los Andes
+Lanin
+guide-Argentina
+Villarrica
+Pucon
 ==========================
-Buenos Aires - 2 Recoleta
-Buenos Aires - 2 Recoleta-2
-Buenos Aires - 3 Balvanera
-Buenos Aires - 3 Balvanera-2
-Buenos Aires - 1 Retiro
-Buenos Aires - 1 Retiro-2
-Buenos Aires - 1 San Nicolas
-Buenos Aires - 1 San Nicolas-2
-Buenos Aires - 1 Monserrat
-Buenos Aires - 1 Monserrat-2
-Buenos Aires - 1 San Telmo
-Buenos Aires - 1 Constitucion
-Buenos Aires - 1 Puerto Madero
-Buenos Aires - 3 San Cristobal
-Buenos Aires - 4 Parque Patricios
-Buenos Aires - 4 Nueva Pompeya
-Buenos Aires - 5 Almagro
-Buenos Aires - 5 Boedo
-Buenos Aires - 6 Caballito
-Buenos Aires - 6 Caballito-2
-Buenos Aires - 7 Flores
-Buenos Aires - 7 Parque Chacabuco
-Buenos Aires - 8 Villa Lugano
-Buenos Aires - 8 Villa Soldati
-Buenos Aires - 8 Villa Riachuelo
-Buenos Aires - 9 Liniers
-Buenos Aires - 9 Parque Avellaneda
-Buenos Aires - 9 Mataderos
-Buenos Aires - 10 Villa Real
-Buenos Aires - 10 Versalles
-Buenos Aires - 10 Floresta
-Buenos Aires - 10 Villa Luro
-Buenos Aires - 10 Monte Castro
-Buenos Aires - 10 Velez Sarsfield
-Buenos Aires - 11 Villa Devoto
-Buenos Aires - 11 Villa General Mitre
-Buenos Aires - 11 Villa Santa Rita
-Buenos Aires - 11 Villa del Parque
-Buenos Aires - 12 Coghlan
-Buenos Aires - 12 Villa Pueyrredon
-Buenos Aires - 12 Villa Urquiza
-Buenos Aires - 12 Saavedra
-Buenos Aires - 13 Belgrano
-Buenos Aires - 13 Belgrano-2
-Buenos Aires - 13 Belgrano-3
-Buenos Aires - 13 Colegiales
-Buenos Aires - 13 Nunez
-Buenos Aires - 14 Palermo-1
-Buenos Aires - 14 Palermo-2
-Buenos Aires - 14 Palermo-3
-Buenos Aires - 14 Palermo-4
-Buenos Aires - 15 Villa Crespo
-Buenos Aires - 15 Chacarita
-Buenos Aires - 15 Chacarita-2
-Buenos Aires - 15 Agronomia
-Buenos Aires - 15 La Paternal
-Buenos Aires - 15 Parque Chas
-Buenos Aires - 15 Villa Ortuzar

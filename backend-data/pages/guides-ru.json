@@ -75,11 +75,9 @@
       ]
     },
     {
-      "name": "Америка",
-      "image": "https://live.staticflickr.com/65535/51257441144_56ca83cc2b_o.jpg",
+      "name": "Северная Америка",
+      "image": "https://live.staticflickr.com/65535/52090057207_141e3122c8_h.jpg",
       "countries": [
-        {"name": "Боливия", "link": "post/guide-bolivia"},
-        {"name": "Бразилия", "link": "post/guide-brazil"},
         {"name": "Канада", "link": "post/guide-canada"},
         {"name": "Доминиканская Республика", "link": "post/guide-dominicana"},
         {"name": "Мексика", "link": "post/guide-mexico"},
@@ -94,6 +92,15 @@
           "link": "post/guide-caribbean",
           "additional_info": "Сент-Китс и Невис, Антигуа и Барбуда, Доминика, Сент-Люсия, Барбадос, Сент-Винсент и Гренадины, Гренада, Тринидад и Тобаго, Багамы, Ямайка, Гаити, Гваделупа, Мартиника, Синт-Мартен, Сен-Мартен, Американские Виргинские острова, Пуэрто-Рико, Кюрасао"
         }
+      ]
+    },
+	{
+      "name": "Южная Америка",
+      "image": "https://live.staticflickr.com/65535/51257441144_56ca83cc2b_o.jpg",
+      "countries": [
+		{"name": "Аргентина", "link": ""},
+        {"name": "Боливия", "link": "post/guide-bolivia"},
+        {"name": "Бразилия", "link": "post/guide-brazil"}
       ]
     },
     {

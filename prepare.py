@@ -14,6 +14,10 @@ def get_final_date(s):
     if not s or not s[0] in "0123456789":
         return datetime.date(2000, 1, 1)
     parts = s.split(" ")
+    year_parts = [p for p in parts if (len(p) == 4) and p[0] in "12"]
+    if len(year_parts) > 1:
+        s = s.split("-")[1]
+        parts = s.split(" ")
     days = []
     start_date = None
     year = -1
