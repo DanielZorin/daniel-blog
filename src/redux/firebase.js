@@ -106,4 +106,20 @@ export const firebaseFetchPage = async (page, lang = "ru") => {
   return get(child(dbRef, path)).then((snapshot) => snapshot.val());
 };
 
+/** Fetches all posts for a language for client-side search (id, title, preview, date, content). */
+export const firebaseFetchAllPostsForSearch = async (lang = "ru") => {
+  const dbRef = ref(database);
+  const path = `${lang}/posts`;
+  const snapshot = await get(child(dbRef, path));
+  const val = snapshot.val();
+  if (!val) return [];
+  return Object.entries(val).map(([id, data]) => ({
+    id,
+    title: data.title || "",
+    preview: data.preview || "",
+    date: data.date || "",
+    content: data.content,
+  }));
+};
+
 export default app;
