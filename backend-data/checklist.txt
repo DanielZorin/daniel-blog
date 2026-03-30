@@ -1,20 +1,3 @@
-Bariloche
-Bariloche-Cerro Otto
-Bariloche-circuito chico
-Bariloche-Villa Catedral
-Bariloche-Colonia Suiza
-Cerro Tronador
-Dina Huapi
-El Bolson
-Lago Puelo
-Villa Traful
-Villa la Angostura
-Camino siete lagos
-San Martin de los Andes
-San Martin de los Andes-2
-Junin de los Andes
-Lanin
 guide-Argentina
-Villarrica
-Pucon
+guide-Chile
 ==========================
