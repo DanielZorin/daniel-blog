@@ -16,6 +16,7 @@
 		{"name": "Portugal", "link": "post/guide-portugal"},
         {"name": "Romania", "link": "post/guide-romania"},
         {"name": "Spain", "link": "post/guide-spain"},
+		{"name": "Switzerland", "link": "post/guide-switzerland"},
         {"name": "United Kingdom", "link": "post/guide-uk"}
       ]
     },
@@ -64,9 +65,11 @@
       "name": "Africa",
       "image": "https://live.staticflickr.com/65535/53536122557_b63da1ca87_o.jpg",
       "countries": [
+	    {"name": "Angola", "link": "post/guide-angola"},
 		{"name": "Cameroon", "link": "post/guide-cameroon"},
 		{"name": "Ethiopia and Somalia", "link": "post/guide-ethiopia"},
 		{"name": "Kenya", "link": "post/guide-kenya"},
+		{"name": "Namibia", "link": "post/guide-namibia"},
 		{"name": "Senegal, Gambia, Cabo Verde", "link": "post/guide-senegal"},
 		{"name": "South Africa", "link": "post/guide-south-africa"},
         {"name": "Tanzania", "link": "post/guide-tanzania"},
@@ -98,8 +101,15 @@
 	  "name": "South America",
 	  "image": "https://live.staticflickr.com/65535/51257441144_56ca83cc2b_o.jpg",
 	  "countries": [
-		{"name": "Bolivia", "link": "post/guide-bolivia"},
-		{"name": "Brazil", "link": "post/guide-brazil"}
+		{"name": "Argentina", "link": "post/guide-argentina"},
+        {"name": "Bolivia", "link": "post/guide-bolivia"},
+        {"name": "Brazil", "link": "post/guide-brazil"},
+		{"name": "Chile", "link": "post/guide-chile"},
+		{"name": "Colombia", "link": "post/guide-colombia"},
+		{"name": "Ecuador", "link": "post/guide-ecuador"},
+		{"name": "Paraguay", "link": "post/guide-paraguay"},
+		{"name": "Peru", "link": "post/guide-peru"},
+		{"name": "Uruguay", "link": "post/guide-uruguay"}
 	  ]
 	},
 	{

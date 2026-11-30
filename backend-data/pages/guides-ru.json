@@ -16,7 +16,8 @@
         {"name": "Италия", "link": "post/guide-italy"},
 		{"name": "Португалия", "link": "post/guide-portugal"},
         {"name": "Румыния", "link": "post/guide-romania"},
-        {"name": "Франция", "link": "post/guide-france"}
+        {"name": "Франция", "link": "post/guide-france"},
+		{"name": "Швейцария", "link": "post/guide-switzerland"}
       ]
     },
     {
@@ -64,9 +65,11 @@
       "name": "Африка",
       "image": "https://live.staticflickr.com/65535/53536122557_b63da1ca87_o.jpg",
       "countries": [
+		{"name": "Ангола", "link": "post/guide-angola"},
         {"name": "Зимбабве, Замбия, Ботсвана, Мозамбик, Эсватини", "link": "post/guide-zimbabwe"},
 		{"name": "Камерун", "link": "post/guide-cameroon"},
         {"name": "Кения", "link": "post/guide-kenya"},
+		{"name": "Намибия", "link": "post/guide-namibia"},
         {"name": "Сенегал, Гамбия, Кабо-Верде", "link": "post/guide-senegal"},
         {"name": "Танзания", "link": "post/guide-tanzania"},
         {"name": "Уганда, Руанда, Бурунди", "link": "post/guide-uganda"},
@@ -98,9 +101,15 @@
       "name": "Южная Америка",
       "image": "https://live.staticflickr.com/65535/51257441144_56ca83cc2b_o.jpg",
       "countries": [
-		{"name": "Аргентина", "link": ""},
+		{"name": "Аргентина", "link": "post/guide-argentina"},
         {"name": "Боливия", "link": "post/guide-bolivia"},
-        {"name": "Бразилия", "link": "post/guide-brazil"}
+        {"name": "Бразилия", "link": "post/guide-brazil"},
+		{"name": "Колумбия", "link": "post/guide-colombia"},
+		{"name": "Парагвай", "link": "post/guide-paraguay"},
+		{"name": "Перу", "link": "post/guide-peru"},
+		{"name": "Уругвай", "link": "post/guide-uruguay"},
+		{"name": "Чили", "link": "post/guide-chile"},
+		{"name": "Эквадор", "link": "post/guide-ecuador"}
       ]
     },
     {

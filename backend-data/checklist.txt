@@ -1,3 +1,53 @@
-guide-Argentina
-guide-Chile
+Cusco
+Cusco-2
+Cusco-3
+Puno road
+Puno
+Uros
+Arequipa
+Arequipa road
+Nazca
+Ica
+Huacachina
+Lima
+Lima-2
+Lima-3
+Lima-4
+Chimbote
+Trujillo
+Chan Chan
+Chiclayo
+Guayaquil
+Guayaquil-2
+Cuenca road
+Cuenca
+Riobamba road
+Riobamba
+Puyo road
+Puyo
+Quito-1
+Quito-2
+Quito-3
+Cotopaxi
+Otavalo
+Ipiales
+Cali
+Buenaventura
+Buga
+Buga road
+Medellin
+Medellin-2
+Medellin-3
+Medellin-4
+Medellin-food
+Bogota
+Bogota-2
+Bogota-3
+Bogota-4
+Yopal
+Yopal road
+Sogamoso
+Leticia
+Santa Rosa
+Tabatinga
 ==========================

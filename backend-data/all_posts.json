@@ -182,7 +182,7 @@
     "ru-guide-india": {
         "date": "08/11/2017",
         "name": "guide-india",
-        "title": "Индия - страна безысходности и уныния. Часть II",
+        "title": "Индия - цена вопроса",
         "language": "ru"
     },
     "ru-guide-nepal": {
@@ -909,6 +909,126 @@
         "date": "12/31/2025",
         "name": "new-year-2025",
         "title": "Review of year 2025",
+        "language": "en"
+    },
+	"ru-guide-switzerland": {
+        "date": "06/01/2026",
+        "title": "Швейцария - цена вопроса",
+        "name": "guide-switzerland",
+        "language": "ru"
+    },
+	"en-guide-switzerland": {
+        "date": "06/01/2026",
+        "title": "Switzerland travel guide",
+        "name": "guide-switzerland",
+        "language": "en"
+    },
+	"ru-guide-argentina": {
+        "date": "06/03/2020",
+        "title": "Аргентина - цена вопроса",
+        "name": "guide-argentina",
+        "language": "ru"
+    },
+	"en-guide-argentina": {
+        "date": "06/03/2020",
+        "title": "Argentina travel guide",
+        "name": "guide-argentina",
+        "language": "en"
+    },
+	"ru-guide-chile": {
+        "date": "06/03/2020",
+        "title": "Чили - цена вопроса",
+        "name": "guide-chile",
+        "language": "ru"
+    },
+	"en-guide-chile": {
+        "date": "06/03/2020",
+        "title": "Chile travel guide",
+        "name": "guide-chile",
+        "language": "en"
+    },
+	"ru-guide-uruguay": {
+        "date": "06/03/2020",
+        "title": "Уругвай - цена вопроса",
+        "name": "guide-uruguay",
+        "language": "ru"
+    },
+	"en-guide-uruguay": {
+        "date": "06/03/2020",
+        "title": "Uruguay travel guide",
+        "name": "guide-uruguay",
+        "language": "en"
+    },
+	"ru-guide-paraguay": {
+        "date": "06/03/2020",
+        "title": "Парагвай - цена вопроса",
+        "name": "guide-paraguay",
+        "language": "ru"
+    },
+	"en-guide-paraguay": {
+        "date": "06/03/2020",
+        "title": "Paraguay travel guide",
+        "name": "guide-paraguay",
+        "language": "en"
+    },
+	"ru-guide-angola": {
+        "date": "06/03/2026",
+        "title": "Ангола - цена вопроса",
+        "name": "guide-angola",
+        "language": "ru"
+    },
+	"en-guide-angola": {
+        "date": "06/03/2026",
+        "title": "Angola travel guide",
+        "name": "guide-angola",
+        "language": "en"
+    },
+	"ru-guide-namibia": {
+        "date": "06/12/2026",
+        "title": "Намибия - цена вопроса",
+        "name": "guide-namibia",
+        "language": "ru"
+    },
+	"en-guide-namibia": {
+        "date": "06/12/2026",
+        "title": "Namibia travel guide",
+        "name": "guide-namibia",
+        "language": "en"
+    },
+	"ru-guide-peru": {
+        "date": "07/30/2026",
+        "title": "Перу - цена вопроса",
+        "name": "guide-peru",
+        "language": "ru"
+    },
+	"en-guide-peru": {
+        "date": "07/30/2026",
+        "title": "Peru travel guide",
+        "name": "guide-peru",
+        "language": "en"
+    },
+	"ru-guide-ecuador": {
+        "date": "08/10/2026",
+        "title": "Эквадор - цена вопроса",
+        "name": "guide-ecuador",
+        "language": "ru"
+    },
+	"en-guide-ecuador": {
+        "date": "08/10/2026",
+        "title": "Ecuador travel guide",
+        "name": "guide-ecuador",
+        "language": "en"
+    },
+	"ru-guide-colombia": {
+        "date": "08/16/2026",
+        "title": "Колумбия - цена вопроса",
+        "name": "guide-colombia",
+        "language": "ru"
+    },
+	"en-guide-colombia": {
+        "date": "08/16/2026",
+        "title": "Colombia travel guide",
+        "name": "guide-colombia",
         "language": "en"
     }
 }

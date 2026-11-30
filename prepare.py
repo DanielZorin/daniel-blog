@@ -380,7 +380,10 @@ if __name__ == "__main__":
         post["id"] = post["name"]
         post["post_type"] = "other"
         post["date"] = datetime.datetime.strptime(post["date"], "%m/%d/%Y").date().isoformat()
-        f = open("backend-data/guides/" + guide + ".html", "r", encoding="utf-8")
+        try:
+            f = open("backend-data/guides/" + guide + ".html", "r", encoding="utf-8")
+        except:
+            continue
         post["content"] = f.read()
         i = post["content"].find("<img")
         i2 = post["content"][i+1:].find(">")
