@@ -6,6 +6,7 @@ import { useQuery } from "@tanstack/react-query";
 import { firebaseFetchContents } from "../redux/firebase.js";
 import { LoadingContainer } from "../components/loading-container.js";
 import { Helmet } from "react-helmet";
+import { cardPreviewSrc } from "../card-preview.js";
 
 const CountryPage = () => {
   let { countryId } = useParams();
@@ -32,12 +33,12 @@ const CountryPage = () => {
             <div className="tripCard">
               {entry.link ? (
                 <a href={"../" + entry.link}>
-                  <img src={entry.preview} alt={entry.name} className="tripImage" />
+                  <img src={cardPreviewSrc(entry.preview)} alt={entry.name} className="tripImage" />
                   <div className="tripName">{entry.name}</div>
                 </a>
               ) : (
                 <>
-                  <img src={entry.preview} alt={entry.name} className="tripImage" />
+                  <img src={cardPreviewSrc(entry.preview)} alt={entry.name} className="tripImage" />
                   <div class="tripNameFuture">{entry.name}</div>
                 </>
               )}

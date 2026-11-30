@@ -5,6 +5,7 @@ import { firebaseFetchPage } from "../redux/firebase.js";
 import useLanguage from "../redux/use-language.js";
 import { useQuery } from "@tanstack/react-query";
 import { LoadingContainer } from "../components/loading-container.js";
+import { cardPreviewSrc } from "../card-preview.js";
 
 const CitiesPage = () => {
   let { countryId } = useParams();
@@ -24,7 +25,7 @@ const CitiesPage = () => {
         .map((entry, i) => (
           <div className="tripCard" key={i}>
             <a href={"../../trip/" + entry.url}>
-              <img className="tripImage" alt={entry.name} src={entry.preview} />
+              <img className="tripImage" alt={entry.name} src={cardPreviewSrc(entry.preview)} />
               <div className="tripName">{entry.name}</div>
             </a>
           </div>

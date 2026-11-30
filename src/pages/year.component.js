@@ -7,6 +7,7 @@ import { useQuery } from "@tanstack/react-query";
 import { firebaseFetchContents } from "../redux/firebase";
 import { LoadingContainer } from "../components/loading-container";
 import { Helmet } from "react-helmet";
+import { cardPreviewSrc } from "../card-preview";
 
 const YearPage = () => {
   const { year } = useParams();
@@ -31,12 +32,12 @@ const YearPage = () => {
             <div className="tripCard">
               {entry.link ? (
                 <Link to={"../" + entry.link}>
-                  <img alt={entry.name} src={entry.preview} className="tripImage" />
+                  <img alt={entry.name} src={cardPreviewSrc(entry.preview)} className="tripImage" />
                   <div className="tripName">{entry.name}</div>
                 </Link>
               ) : (
                 <>
-                  <img alt={entry.name} src={entry.preview} class="tripImage" />
+                  <img alt={entry.name} src={cardPreviewSrc(entry.preview)} class="tripImage" />
                   <div class="tripNameFuture">{entry.name}</div>
                 </>
               )}

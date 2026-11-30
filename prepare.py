@@ -146,9 +146,12 @@ def load_trip(name, lang="ru"):
     result["post_type"] = "trip"
     return result
     
+# Stored on cards whose trip HTML has no image. The app maps this to src/assets/black-square.png.
+MISSING_CARD_IMAGE = "/black-square.png"
+
 def get_preview(trip, trip_data, bookmark=""):
     if not trip in trip_data:
-        return "https://media2.fdncms.com/stranger/imager/u/large/43820816/1591119073-screen_shot_2020-06-02_at_10.30.13_am.png"
+        return MISSING_CARD_IMAGE
     content = trip_data[trip]["content"]
     if bookmark:
         i = 0
@@ -159,7 +162,7 @@ def get_preview(trip, trip_data, bookmark=""):
             i += 1
     images = [c for c in content if c["type"] == "image"]
     if not images:
-        return "https://media2.fdncms.com/stranger/imager/u/large/43820816/1591119073-screen_shot_2020-06-02_at_10.30.13_am.png"
+        return MISSING_CARD_IMAGE
     else:
         return images[0]["src"]
     
