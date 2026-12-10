@@ -1,4 +1,4 @@
-import { Outlet, createRoutesFromElements } from "react-router-dom";
+import { Outlet, createRoutesFromElements, useLocation } from "react-router-dom";
 import "./index.css";
 import Header from "./components/header.component.js";
 import StatsPage from "./pages/stats.component.js";
@@ -18,11 +18,13 @@ import StartPage from "./pages/start.component.js";
 import FeedPage from "./pages/feed.component.js";
 import GuidesPage from "./pages/guides.component.js";
 import { useEffect, useState } from "react";
+import ReactGA from "react-ga4";
 
 const reload = () => window.location.reload();
 
 function Layout() {
   const [isMobile, setIsMobile] = useState(false);
+  const location = useLocation();
 
   // Function to check if the viewport width is less than 768px (typical mobile breakpoint)
   const checkIsMobile = () => {
@@ -41,6 +43,12 @@ function Layout() {
       window.removeEventListener("resize", checkIsMobile);
     };
   }, []);
+
+  // SPA navigations do not reload the page, so send a GA4 pageview on each route.
+  useEffect(() => {
+    const page = location.pathname + location.search;
+    ReactGA.send({ hitType: "pageview", page, title: document.title });
+  }, [location]);
 
   return (
     <div className="App">

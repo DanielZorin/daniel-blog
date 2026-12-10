@@ -5,6 +5,7 @@ import { LoadingContainer } from "../components/loading-container.js";
 import { firebaseFetchPostFeed } from "../redux/firebase.js";
 import useLanguage from "../redux/use-language.js";
 import Pagination from "../components/pagination.js";
+import { withBotSafeImages } from "../bot.js";
 
 const FeedPage = () => {
   const [currentPage, setCurrentPage] = useState(1);
@@ -35,7 +36,7 @@ const FeedPage = () => {
             <Link className="tripLink" to={`/${language}/post/${post.id}`}>{post.title}</Link>
           </div>
           <div className="text-xs text-slate-500 mt-0.5">{post.date}</div>
-          <div className="mt-2 text-slate-600 text-[0.9375rem] leading-relaxed" dangerouslySetInnerHTML={{ __html: post.preview.replace(/\n/g, "<br/>") }}></div>
+          <div className="mt-2 text-slate-600 text-[0.9375rem] leading-relaxed" dangerouslySetInnerHTML={{ __html: withBotSafeImages(post.preview.replace(/\n/g, "<br/>")) }}></div>
           <div className="mt-2">
             <Link className="tripLink text-sm" to={`/${language}/post/${post.id}`}>
               {language === "en" ? "Read more..." : "Читать дальше..."}

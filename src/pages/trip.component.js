@@ -5,6 +5,15 @@ import { useQuery } from "@tanstack/react-query";
 import { LoadingContainer } from "../components/loading-container.js";
 import { firebaseFetchPost } from "../redux/firebase.js";
 import { Helmet } from "react-helmet";
+import { botSafeImageSrc, withBotSafeImages } from "../bot.js";
+
+function withLazyImages(html) {
+  const withLazy = html.replace(
+    /<img(?![^>]*\bloading=)/gi,
+    '<img loading="lazy"'
+  );
+  return withBotSafeImages(withLazy);
+}
 
 const TripPage = () => {
   let { tripId } = useParams();
@@ -29,7 +38,7 @@ const TripPage = () => {
           <div
             className="mt-4 leading-relaxed text-slate-700"
             dangerouslySetInnerHTML={{
-              __html: data.content.replace(/\n/g, "<br/>"),
+              __html: withLazyImages(data.content.replace(/\n/g, "<br/>")),
             }}
           ></div>
         </div>
@@ -51,7 +60,7 @@ const TripPage = () => {
                   <p
                     key={`text-${i}`}
                     className="py-1 leading-relaxed text-slate-700"
-                    dangerouslySetInnerHTML={{ __html: e.src }}
+                    dangerouslySetInnerHTML={{ __html: withLazyImages(e.src) }}
                   ></p>
                 );
               case "image":
@@ -60,7 +69,8 @@ const TripPage = () => {
                     key={`img-${i}`}
                     alt=""
                     className="trip-photo"
-                    src={e.src}
+                    src={botSafeImageSrc(e.src)}
+                    loading="lazy"
                   />
                 );
               case "section":

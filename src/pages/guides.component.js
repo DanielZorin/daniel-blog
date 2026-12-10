@@ -3,6 +3,7 @@ import useLanguage from "../redux/use-language";
 import { useQuery } from "@tanstack/react-query";
 import { LoadingContainer } from "../components/loading-container";
 import { firebaseFetchPage } from "../redux/firebase";
+import { botSafeImageSrc } from "../bot";
 
 const fetchLocalFile = async (language) => {
   const response = await fetch(`/guides-${language}.json`);
@@ -53,7 +54,7 @@ const GuidesPage = () => {
                 }`}
               >
                 <img
-                  src={region.image}
+                  src={botSafeImageSrc(region.image)}
                   alt={region.name}
                   className="w-full h-auto"
                 />
