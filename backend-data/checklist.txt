@@ -1,13 +1,3 @@
-Lima
-Lima-2
-Lima-3
-Lima-4
-Chimbote
-Trujillo
-Chan Chan
-Chiclayo
-Guayaquil
-Guayaquil-2
 Cuenca road
 Cuenca
 Riobamba road
@@ -37,8 +27,6 @@ Yopal
 Yopal road
 Sogamoso
 Leticia
-Santa Rosa
-Tabatinga
 ==========================
 Cusco
 Cusco-2
@@ -51,3 +39,15 @@ Arequipa road
 Nazca
 Ica
 Huacachina
+Lima
+Lima-2
+Lima-3
+Lima-4
+Chimbote
+Trujillo
+Chan Chan
+Chiclayo
+Guayaquil
+Guayaquil-2
+Santa Rosa
+Tabatinga
