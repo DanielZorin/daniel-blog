@@ -2,7 +2,7 @@
   "regions": [
     {
       "name": "Европа",
-      "image": "https://live.staticflickr.com/65535/53946366214_b436ab5ede_o.jpg",
+      "image": "https://photos.jfaranime.workers.dev/new-lj-images-04/Porto_2024_040.jpg",
       "countries": [
 		{"name": "Албания", "link": "post/guide-albania"},
         {"name": "Австрия", "link": "post/guide-austria"},
@@ -22,7 +22,7 @@
     },
     {
       "name": "Ближний Восток",
-      "image": "https://live.staticflickr.com/65535/53324220637_c19c7bd2d9_o.jpg",
+      "image": "https://photos.jfaranime.workers.dev/new-lj-images-03/Babylon_091.jpg",
       "countries": [
         {"name": "Армения", "link": "post/guide-armenia"},
         {"name": "Грузия", "link": "post/guide-georgia"},
@@ -37,7 +37,7 @@
     },
     {
       "name": "Азия",
-      "image": "https://live.staticflickr.com/65535/52911511286_7a228761db_o.jpg",
+      "image": "https://photos.jfaranime.workers.dev/new-lj-images-03/Cameron_Highland_2023_205.jpg",
       "countries": [
         {"name": "Бангладеш", "link": "post/guide-bangladesh"},
         {"name": "Восточный Тимор", "link": "post/guide-east-timor"},
@@ -63,7 +63,7 @@
     },
     {
       "name": "Африка",
-      "image": "https://live.staticflickr.com/65535/53536122557_b63da1ca87_o.jpg",
+      "image": "https://photos.jfaranime.workers.dev/new-lj-images-04/Pilanesberg_034.jpg",
       "countries": [
 		{"name": "Ангола", "link": "post/guide-angola"},
         {"name": "Зимбабве, Замбия, Ботсвана, Мозамбик, Эсватини", "link": "post/guide-zimbabwe"},
@@ -79,7 +79,7 @@
     },
     {
       "name": "Северная Америка",
-      "image": "https://live.staticflickr.com/65535/52090057207_141e3122c8_h.jpg",
+      "image": "https://photos.jfaranime.workers.dev/new-lj-images-02/New_York_2022_227.jpg",
       "countries": [
         {"name": "Канада", "link": "post/guide-canada"},
         {"name": "Доминиканская Республика", "link": "post/guide-dominicana"},
@@ -99,7 +99,7 @@
     },
 	{
       "name": "Южная Америка",
-      "image": "https://live.staticflickr.com/65535/51257441144_56ca83cc2b_o.jpg",
+      "image": "https://photos.jfaranime.workers.dev/exportbig/Rio_de_Janeiro_2021_0618.jpg",
       "countries": [
 		{"name": "Аргентина", "link": "post/guide-argentina"},
         {"name": "Боливия", "link": "post/guide-bolivia"},
@@ -114,7 +114,7 @@
     },
     {
       "name": "Океания",
-      "image": "https://live.staticflickr.com/65535/51256835333_34688c21c0_o.jpg",
+      "image": "https://photos.jfaranime.workers.dev/exportbig/Perth_117.jpg",
       "countries": [
         {"name": "Австралия", "link": "post/guide-australia"},
         {"name": "Новая Зеландия", "link": "post/guide-new-zealand"},

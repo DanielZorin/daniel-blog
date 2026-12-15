@@ -2,7 +2,7 @@
   "regions": [
     {
       "name": "Europe",
-      "image": "https://live.staticflickr.com/65535/53038359953_127895e53b_o.jpg",
+      "image": "https://photos.jfaranime.workers.dev/new-lj-images-04/Porto_2024_040.jpg",
       "countries": [
         {"name": "Austria", "link": "post/guide-austria"},
         {"name": "BeNeLux", "link": "post/guide-benelux"},
@@ -19,7 +19,7 @@
     },
     {
       "name": "Middle East",
-      "image": "https://live.staticflickr.com/65535/53324220637_c19c7bd2d9_o.jpg",
+      "image": "https://photos.jfaranime.workers.dev/new-lj-images-03/Babylon_091.jpg",
       "countries": [
         {"name": "Armenia", "link": "post/guide-armenia"},
         {"name": "Georgia", "link": "post/guide-georgia"},
@@ -34,7 +34,7 @@
     },
     {
       "name": "Asia",
-      "image": "https://live.staticflickr.com/65535/52911511286_7a228761db_o.jpg",
+      "image": "https://photos.jfaranime.workers.dev/new-lj-images-03/Cameron_Highland_2023_205.jpg",
       "countries": [
         {"name": "Bangladesh", "link": "post/guide-bangladesh"},
 		{"name": "Cambodia", "link": "post/guide-cambodia"},
@@ -60,7 +60,7 @@
     },
     {
       "name": "Africa",
-      "image": "https://live.staticflickr.com/65535/53536122557_b63da1ca87_o.jpg",
+      "image": "https://photos.jfaranime.workers.dev/new-lj-images-04/Pilanesberg_034.jpg",
       "countries": [
 		{"name": "Cameroon", "link": "post/guide-cameroon"},
 		{"name": "Ethiopia and Somalia", "link": "post/guide-ethiopia"},
@@ -74,7 +74,7 @@
     },
     {
 	  "name": "Americas",
-	  "image": "https://live.staticflickr.com/65535/51257441144_56ca83cc2b_o.jpg",
+	  "image": "https://photos.jfaranime.workers.dev/exportbig/Rio_de_Janeiro_2021_0618.jpg",
 	  "countries": [
 		{"name": "United States", "link": "post/guide-usa"},
 		{"name": "Canada", "link": "post/guide-canada"},
@@ -96,7 +96,7 @@
 	},
 	{
 	  "name": "Oceania",
-	  "image": "https://live.staticflickr.com/65535/51256835333_34688c21c0_o.jpg",
+	  "image": "https://photos.jfaranime.workers.dev/exportbig/Perth_117.jpg",
 	  "countries": [
 		{"name": "Australia", "link": "post/guide-australia"},
 		{"name": "New Zealand", "link": "post/guide-new-zealand"},
