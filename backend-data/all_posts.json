@@ -911,6 +911,18 @@
         "title": "Review of year 2025",
         "language": "en"
     },
+	"ru-new-year-2026": {
+        "date": "12/31/2026",
+        "name": "new-year-2026",
+        "title": "Итоги 2026 года",
+        "language": "ru"
+    },
+	"en-new-year-2026": {
+        "date": "12/31/2026",
+        "name": "new-year-2026",
+        "title": "Review of year 2026",
+        "language": "en"
+    },
 	"ru-guide-switzerland": {
         "date": "06/01/2026",
         "title": "Швейцария - цена вопроса",
