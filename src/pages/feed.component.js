@@ -31,17 +31,15 @@ const FeedPage = () => {
   return (
     <div className="feed-page">
       {data.posts.map((post, j) => (
-        <div key={j} className="card p-4 flex flex-col mb-4">
-          <div className="text-lg font-semibold">
+        <div key={j} className="card feed-card">
+          <div className="feed-card-title">
             <Link className="tripLink" to={`/${language}/post/${post.id}`}>{post.title}</Link>
           </div>
-          <div className="text-xs text-slate-500 mt-0.5">{post.date}</div>
-          <div className="mt-2 text-slate-600 text-[0.9375rem] leading-relaxed" dangerouslySetInnerHTML={{ __html: withBotSafeImages(post.preview.replace(/\n/g, "<br/>")) }}></div>
-          <div className="mt-2">
-            <Link className="tripLink text-sm" to={`/${language}/post/${post.id}`}>
-              {language === "en" ? "Read more..." : "Читать дальше..."}
-            </Link>
-          </div>
+          <div className="feed-card-date">{post.date}</div>
+          <div className="feed-card-preview" dangerouslySetInnerHTML={{ __html: withBotSafeImages(post.preview.replace(/\n/g, "<br/>")) }}></div>
+          <Link className="feed-card-more" to={`/${language}/post/${post.id}`}>
+            {language === "en" ? "Read more" : "Читать дальше"}
+          </Link>
         </div>
       ))}
       <Pagination

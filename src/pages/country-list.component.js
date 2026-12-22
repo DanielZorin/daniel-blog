@@ -15,29 +15,30 @@ const CountryListPage = () => {
 
   if (isLoading || isFetching) return <LoadingContainer />;
   return (
-    <div className="pl-[50px]">
-      <ol>
+    <>
+      <h1 className="page-title mb-4">{language === "ru" ? "Страны" : "Countries"}</h1>
+      <div className="page-block">
+      <ol className="country-list">
         {data.map((entry, i) => (
-          <li key={i} className="py-2">
-            {i + 1}.{" "}
-            <b>
-              <Link
-                to={`/${language}/country/${entry.eng_name}`}
-                className="text-black hover:text-red-500"
-              >
-                {entry.rus_name}
-              </Link>
-            </b>
+          <li key={i}>
+            <span className="country-list-cities">{i + 1}. </span>
+            <Link
+              to={`/${language}/country/${entry.eng_name}`}
+              className="country-list-name"
+            >
+              {entry.rus_name}
+            </Link>
             {entry.cities === "" ? null : (
               <>
-                <span>: </span>
-                <span>{entry.cities.join(", ")}</span>
+                <span className="country-list-cities">: </span>
+                <span className="country-list-cities">{entry.cities.join(", ")}</span>
               </>
             )}
           </li>
         ))}
       </ol>
-    </div>
+      </div>
+    </>
   );
 };
 

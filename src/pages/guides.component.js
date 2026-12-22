@@ -16,13 +16,12 @@ const fetchLocalFile = async (language) => {
 
 const CountryLink = ({ country }) => (
   <div>
-    ●&nbsp;
-    <a href={country.link} className="tripLink underline">
+    <a href={country.link} className="guide-country-link">
       {country.name}
     </a>
-    {
-      country.additional_info ? `: ${country.additional_info }` : null
-    }
+    {country.additional_info ? (
+      <span className="guide-country-extra">: {country.additional_info}</span>
+    ) : null}
   </div>
 );
 
@@ -43,67 +42,46 @@ const GuidesPage = () => {
   if (isLoading || isFetching) return <LoadingContainer />;
 
   return (
-    <>
-      <div className="container mx-auto p-8">
-        {data.regions.map((region, index) => (
-          <div className="mb-8" key={index}>
-            <div className="flex flex-wrap items-center">
-              <div
-                className={`w-full md:w-1/2 px-8 ${
-                  index % 2 !== 0 ? "order-last" : ""
-                }`}
-              >
-                <img
-                  src={botSafeImageSrc(region.image)}
-                  alt={region.name}
-                  className="w-full h-auto"
-                />
-              </div>
-              <div className="w-full md:w-1/2 px-8">
-                <h2 className="text-2xl font-bold">{region.name}</h2>
-                <div
-                  className={`grid ${
-                    region.countries.length > 10 ? "grid-cols-2" : ""
-                  } mt-2`}
-                >
-                  {region.countries.length > 10 ? (
-                    <>
-                      <div>
-                        {region.countries
-                          .slice(0, Math.ceil(region.countries.length / 2))
-                          .map((country, countryIndex) => (
-                            <CountryLink
-                              key={countryIndex}
-                              country={country}
-                            />
-                          ))}
-                      </div>
-                      <div>
-                        {region.countries
-                          .slice(Math.ceil(region.countries.length / 2))
-                          .map((country, countryIndex) => (
-                            <CountryLink
-                              key={countryIndex}
-                              country={country}
-                            />
-                          ))}
-                      </div>
-                    </>
-                  ) : (
-                    region.countries.map((country, countryIndex) => (
-                      <CountryLink
-                        key={countryIndex}
-                        country={country}
-                      />
-                    ))
-                  )}
+    <div className="guides-page">
+      <h1 className="page-title">{language === "ru" ? "Обзоры" : "Guides"}</h1>
+      {data.regions.map((region, index) => (
+        <div
+          className={`guide-region${index % 2 !== 0 ? " is-reversed" : ""}`}
+          key={index}
+        >
+          <div className="guide-region-media">
+            <img src={botSafeImageSrc(region.image)} alt={region.name} />
+          </div>
+          <div className="guide-region-body">
+            <h2>{region.name}</h2>
+            {region.countries.length > 10 ? (
+              <div className="guide-country-list is-split">
+                <div>
+                  {region.countries
+                    .slice(0, Math.ceil(region.countries.length / 2))
+                    .map((country, countryIndex) => (
+                      <CountryLink key={countryIndex} country={country} />
+                    ))}
+                </div>
+                <div>
+                  {region.countries
+                    .slice(Math.ceil(region.countries.length / 2))
+                    .map((country, countryIndex) => (
+                      <CountryLink key={countryIndex} country={country} />
+                    ))}
                 </div>
               </div>
-            </div>
+            ) : (
+              <div className="guide-country-list">
+                {region.countries.map((country, countryIndex) => (
+                  <CountryLink key={countryIndex} country={country} />
+                ))}
+              </div>
+            )}
           </div>
-        ))}
-      </div>
-    </>
+        </div>
+      ))}
+    </div>
   );
 };
 

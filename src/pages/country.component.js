@@ -19,16 +19,23 @@ const CountryPage = () => {
 
   if (isLoading || isFetching) return <LoadingContainer />;
 
-  const countryName = data.filter((post) => post.country_eng === countryId)[0]
-    .country_rus;
+  const matches = data.filter(
+    (post) => post.country_eng?.toLowerCase() === countryId.toLowerCase()
+  );
+  const countryName = matches[0]?.country_rus || countryId;
   return (
     <>
       <Helmet>
         <title>{countryName} - Daniel A. Zorin</title>
       </Helmet>
+      <h1 className="page-title mb-4">{countryName}</h1>
+      {matches.length === 0 ? (
+        <p className="country-list-cities">
+          {language === "ru" ? "Поездки не найдены." : "No trips found."}
+        </p>
+      ) : (
       <div className="gridDisplay">
-        {data
-          .filter((post) => post.country_eng === countryId)
+        {matches
           .map((entry) => (
             <div className="tripCard">
               {entry.link ? (
@@ -39,12 +46,13 @@ const CountryPage = () => {
               ) : (
                 <>
                   <img src={cardPreviewSrc(entry.preview)} alt={entry.name} className="tripImage" />
-                  <div class="tripNameFuture">{entry.name}</div>
+                  <div className="tripNameFuture">{entry.name}</div>
                 </>
               )}
             </div>
           ))}
       </div>
+      )}
     </>
   );
 };

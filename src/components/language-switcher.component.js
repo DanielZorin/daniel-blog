@@ -24,7 +24,7 @@ function LanguageSwitcher() {
     }
 
     return (
-        <div className="lang-switcher-wrap" style={{ textAlign: 'right' }}>
+        <div className="lang-switcher-wrap">
             <Link className="menuLink lang-flag" to={langLink("en")} onClick={(e) => switchToLanguage('en', e)} aria-label="English" title="English">
                 <img src="https://flagcdn.com/w40/gb.png" alt="" width="24" height="18" className="lang-flag-img" />
             </Link>

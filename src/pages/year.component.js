@@ -25,6 +25,7 @@ const YearPage = () => {
       <Helmet>
         <title>{year} - Daniel A. Zorin</title>
       </Helmet>
+      <h1 className="page-title mb-4">{year}</h1>
       <div className="gridDisplay">
         {data
           .filter((post) => post.year.toString() === year)
@@ -37,8 +38,8 @@ const YearPage = () => {
                 </Link>
               ) : (
                 <>
-                  <img alt={entry.name} src={cardPreviewSrc(entry.preview)} class="tripImage" />
-                  <div class="tripNameFuture">{entry.name}</div>
+                  <img alt={entry.name} src={cardPreviewSrc(entry.preview)} className="tripImage" />
+                  <div className="tripNameFuture">{entry.name}</div>
                 </>
               )}
             </div>

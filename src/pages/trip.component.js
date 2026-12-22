@@ -33,10 +33,10 @@ const TripPage = () => {
         <Helmet>
           <title>{data.title} - Daniel A. Zorin</title>
         </Helmet>
-        <div className="text-slate-800">
-          <h1 className="text-3xl font-bold text-slate-900">{data.title}</h1>
+        <div className="guide-article">
+          <h1>{data.title}</h1>
           <div
-            className="mt-4 leading-relaxed text-slate-700"
+            className="mt-4"
             dangerouslySetInnerHTML={{
               __html: withLazyImages(data.content.replace(/\n/g, "<br/>")),
             }}
@@ -50,16 +50,15 @@ const TripPage = () => {
         <Helmet>
           <title>{data.title} - Daniel A. Zorin</title>
         </Helmet>
-        <div className="text-slate-800">
-          <h1 className="text-3xl font-bold text-slate-900">{data.title}</h1>
-          <div className="italic py-2 text-slate-600">{data.dates}</div>
+        <div className="trip-article">
+          <h1>{data.title}</h1>
+          <div className="trip-dates">{data.dates}</div>
           {data.content.map((e, i) => {
             switch (e.type) {
               case "text":
                 return (
                   <p
                     key={`text-${i}`}
-                    className="py-1 leading-relaxed text-slate-700"
                     dangerouslySetInnerHTML={{ __html: withLazyImages(e.src) }}
                   ></p>
                 );
@@ -77,16 +76,14 @@ const TripPage = () => {
                 return (
                   <>
                     <a name={e.bookmark} id={e.bookmark}></a>
-                    <h2 key={i} className="text-2xl font-bold text-slate-900 mt-4 mb-2">
-                      {e.src}
-                    </h2>
+                    <h2 key={i}>{e.src}</h2>
                   </>
                 );
               case "separator":
                 return (
                   <>
                     <a name={e.bookmark} id={e.bookmark}></a>
-                    <center key={i}> * * * </center>
+                    <div key={i} className="trip-separator">* * *</div>
                   </>
                 );
               default:

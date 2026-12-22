@@ -57,7 +57,7 @@ export function Pagination({
         <div className="flex items-center">
           <button
             onClick={() => handlePageClick(currentPage - 1)}
-            className="pagination-nav hover:bg-slate-100 disabled:opacity-50 disabled:hover:bg-transparent focus:outline-none focus:ring-2 focus:ring-blue-500/30 rounded-l border border-slate-300 bg-white"
+            className="pagination-nav hover:bg-stone-100 disabled:opacity-50 disabled:hover:bg-transparent focus:outline-none rounded-l border border-[var(--color-border)] bg-[var(--color-surface)]"
             disabled={currentPage === 1}
           >
             <img src={ScrollLeft} alt="" />
@@ -67,11 +67,11 @@ export function Pagination({
               <button
                 key={index}
                 onClick={() => handlePageClick(pageNumber)}
-                className={`pagination-page py-[7px] px-[10px] text-xs border border-slate-300 border-l-0 first:border-l focus:outline-none focus:ring-2 focus:ring-blue-500/30
+                className={`pagination-page py-[7px] px-[10px] text-xs border border-[var(--color-border)] border-l-0 first:border-l focus:outline-none
                 ${
                   pageNumber === currentPage
-                    ? 'bg-blue-600 text-white border-blue-600 font-semibold'
-                    : 'bg-white text-slate-700 hover:bg-slate-50'
+                    ? 'bg-[var(--color-accent)] text-white border-[var(--color-accent)] font-semibold'
+                    : 'bg-[var(--color-surface)] text-[var(--color-text)] hover:bg-[var(--color-bg)]'
                 }`}
                 disabled={pageNumber === '...'}
               >
@@ -81,7 +81,7 @@ export function Pagination({
           </div>
           <button
             onClick={() => handlePageClick(currentPage + 1)}
-            className="pagination-nav hover:bg-slate-100 disabled:opacity-50 disabled:hover:bg-transparent focus:outline-none focus:ring-2 focus:ring-blue-500/30 rounded-r border border-slate-300 border-l-0 bg-white"
+            className="pagination-nav hover:bg-stone-100 disabled:opacity-50 disabled:hover:bg-transparent focus:outline-none rounded-r border border-[var(--color-border)] border-l-0 bg-[var(--color-surface)]"
             disabled={currentPage === totalPages}
           >
             <img src={ScrollRight} alt="" />

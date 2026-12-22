@@ -12,30 +12,35 @@ const StatsPage = () => {
       <Helmet>
         <title>Stats - Daniel A. Zorin</title>
       </Helmet>
-      <div align="center" className="p-3">
-        {language === "ru"
-          ? "Страны, в которых я был:"
-          : "Countries I visited:"}
-        <img src={mapworld} alt="Карта мира" width="100%" />
-      </div>
-      <div align="center" className="p-3">
-        {language === "ru" ? "Регионы, где я был:" : "Regions I visited:"}
-        <a href={mapregions} target="_blank" rel="noopener noreferrer">
-          <img src={mapregions} alt="Карта мира" width="100%" />
-        </a>
-      </div>
-      <div align="center" className="p-3">
-        <div>
-          {language === "ru" ? "Карта моих перемещений" : "My travel routes"}
+      <div className="stats-page">
+        <h1 className="page-title">{language === "ru" ? "Статистика" : "Stats"}</h1>
+        <div className="stats-card">
+          <h2>
+            {language === "ru"
+              ? "Страны, в которых я был"
+              : "Countries I visited"}
+          </h2>
+          <img src={mapworld} alt="World map" />
         </div>
-        <div>
-          {language === "ru"
-            ? "Красный = поезд; синий = автобус; зеленый = корабль; черный = автомобиль/автостоп; желтый = самолет."
-            : "Red = train; blue = bus; green = ship; black = car/hitchhiking; yellow = plane"}
+        <div className="stats-card">
+          <h2>{language === "ru" ? "Регионы, где я был" : "Regions I visited"}</h2>
+          <a href={mapregions} target="_blank" rel="noopener noreferrer">
+            <img src={mapregions} alt="Regions map" />
+          </a>
         </div>
-        <a href={maproutes} target="_blank" rel="noopener noreferrer">
-          <img src={maproutes} alt="Карта мира" width="100%" />
-        </a>
+        <div className="stats-card">
+          <h2>
+            {language === "ru" ? "Карта моих перемещений" : "My travel routes"}
+          </h2>
+          <div className="stats-legend">
+            {language === "ru"
+              ? "Красный = поезд; синий = автобус; зеленый = корабль; черный = автомобиль/автостоп; желтый = самолет."
+              : "Red = train; blue = bus; green = ship; black = car/hitchhiking; yellow = plane"}
+          </div>
+          <a href={maproutes} target="_blank" rel="noopener noreferrer">
+            <img src={maproutes} alt="Travel routes map" />
+          </a>
+        </div>
       </div>
     </>
   );

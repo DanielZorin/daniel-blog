@@ -22,28 +22,35 @@ const ContentsPage = () => {
     years = years.sort().reverse();
   }
 
-  return years.map((year, j) => (
-    <div key={j} className="pl-[50px]">
-      <div className="py-1">
-        <Link className="tripLink text-2xl font-bold" to={`/${language}/year/${year.toString()}`}>
-          {year}
-        </Link>
-      </div>
-      {data
-        .filter((entry) => entry.year === year)
-        .map((entry, i) => (
-          <div key={i} className="py-1">
-            {entry.link ? (
-              <Link className="tripLink" to={`/${language}/${entry.link}`}>
-                {entry.name}
-              </Link>
-            ) : (
-              <span className="text-slate-500">{entry.name}</span>
-            )}
+  return (
+    <>
+      <h1 className="page-title mb-4">{language === "ru" ? "Хронология" : "History"}</h1>
+      <div className="page-block">
+      {years.map((year, j) => (
+        <div key={j} className="history-year">
+          <div className="history-year-title">
+            <Link className="tripLink" to={`/${language}/year/${year.toString()}`}>
+              {year}
+            </Link>
           </div>
-        ))}
-    </div>
-  ));
+          {data
+            .filter((entry) => entry.year === year)
+            .map((entry, i) => (
+              <div key={i} className="history-entry">
+                {entry.link ? (
+                  <Link className="tripLink" to={`/${language}/${entry.link}`}>
+                    {entry.name}
+                  </Link>
+                ) : (
+                  <span className="country-list-cities">{entry.name}</span>
+                )}
+              </div>
+            ))}
+        </div>
+      ))}
+      </div>
+    </>
+  );
 };
 
 export default ContentsPage;

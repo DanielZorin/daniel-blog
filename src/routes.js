@@ -53,32 +53,36 @@ function Layout() {
   return (
     <div className="App">
       <Header />
-      <div className="flex flex-col md:flex-row w-full">
-        <div className="layout-main md:w-4/5 flex flex-col pl-6 pr-6 pt-6">
+      <div className="layout-shell flex flex-col md:flex-row w-full">
+        <div className="layout-main md:w-4/5 flex flex-col">
           <Outlet />
         </div>
         {isMobile ? (
-          <div className="layout-sidebar md:hidden flex flex-col items-start w-full min-h-screen mt-4">
-            <div className="sidebar-section w-full p-4">
-              <SearchBox />
-            </div>
-            <div className="sidebar-section w-full p-4">
-              <Contacts />
-            </div>
-            <div className="sidebar-section w-full p-4">
-              <Plans />
+          <div className="layout-sidebar md:hidden flex flex-col items-start w-full mt-2">
+            <div className="sidebar-panel w-full">
+              <div className="sidebar-section w-full">
+                <SearchBox />
+              </div>
+              <div className="sidebar-section w-full">
+                <Contacts />
+              </div>
+              <div className="sidebar-section w-full">
+                <Plans />
+              </div>
             </div>
           </div>
         ) : (
-          <div className="layout-sidebar hidden md:flex flex-col items-start w-1/5 min-h-screen mt-4">
-            <div className="sidebar-section w-full p-4">
-              <SearchBox />
-            </div>
-            <div className="sidebar-section w-full p-4">
-              <Contacts />
-            </div>
-            <div className="sidebar-section w-full p-4">
-              <Plans />
+          <div className="layout-sidebar hidden md:flex flex-col items-start w-1/5">
+            <div className="sidebar-panel w-full">
+              <div className="sidebar-section w-full">
+                <SearchBox />
+              </div>
+              <div className="sidebar-section w-full">
+                <Contacts />
+              </div>
+              <div className="sidebar-section w-full">
+                <Plans />
+              </div>
             </div>
           </div>
         )}
