@@ -20,8 +20,6 @@ import GuidesPage from "./pages/guides.component.js";
 import { useEffect, useState } from "react";
 import ReactGA from "react-ga4";
 
-const reload = () => window.location.reload();
-
 function Layout() {
   const [isMobile, setIsMobile] = useState(false);
   const location = useLocation();
@@ -45,10 +43,11 @@ function Layout() {
   }, []);
 
   // SPA navigations do not reload the page, so send a GA4 pageview on each route.
+  // Live search edits update the URL without recording each keystroke.
+  const page = location.pathname.includes("/search") ? location.pathname : location.pathname + location.search;
   useEffect(() => {
-    const page = location.pathname + location.search;
     ReactGA.send({ hitType: "pageview", page, title: document.title });
-  }, [location]);
+  }, [page]);
 
   return (
     <div className="App">
@@ -96,7 +95,6 @@ function Layout() {
 
 const routes = createRoutesFromElements(
   <Route element={<Layout />}>
-    <Route path="/sitemap.txt" onEnter={reload} />
     <Route path="/" element={<StartPage />} />
     <Route path="/:lang" element={<FeedPage />} />
     <Route path="/:lang/history" element={<ContentsPage />} />
@@ -108,7 +106,7 @@ const routes = createRoutesFromElements(
     <Route exact path="/:lang/stats" element={<StatsPage />} />
     <Route exact path="/:lang/guides" element={<GuidesPage />} />
     <Route exact path="/:lang/list" element={<CountryListPage />} />
-    <Route exact path="/:lang/search/:query" element={<SearchPage/>} />
+    <Route exact path="/:lang/search/:query?" element={<SearchPage/>} />
   </Route>
 );
 

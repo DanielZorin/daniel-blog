@@ -271,6 +271,12 @@ a.tripLink:hover,
   box-shadow: var(--shadow);
 }
 
+/* Legacy photos without a known ratio keep the same box before and after load. */
+:is(.trip-article, .guide-article, .feed-card-preview) img:not([width][height]):not([width="18"]):not([width="19"]) {
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+}
+
 .guide-article img[width="18"],
 .guide-article img[width="19"] {
   display: inline-block;
@@ -527,4 +533,53 @@ a.tripLink:hover,
 .loading-copy {
   margin-top: 0.8rem;
   color: var(--color-text-muted);
+}
+
+.search-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr));
+  gap: 0.85rem;
+  padding: 1rem;
+}
+
+.search-filters label {
+  min-width: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.search-filters :is(input, select) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 2.75rem;
+  margin-top: 0.25rem;
+  padding: 0.45rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: white;
+  font: 400 1rem var(--font-sans);
+  outline-color: var(--color-accent);
+}
+
+.search-keywords { grid-column: 1 / -1; }
+.search-hit {
+  display: grid;
+  grid-template-columns: 144px minmax(0, 1fr);
+  gap: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.search-hit img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+}
+
+.search-hit mark { background: #ffe2ad; }
+
+@media (max-width: 576px) {
+  .search-hit { grid-template-columns: 80px minmax(0, 1fr); padding: 0.8rem; }
+  .search-hit .feed-card-title { font-size: 1.15rem; }
 }

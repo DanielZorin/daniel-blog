@@ -8,10 +8,6 @@ Bogota-2
 Bogota-3
 Bogota-4
 Bogota-5
-Yopal
-Yopal road
-Sogamoso
-Leticia
 ==========================
 Cusco
 Cusco-2
@@ -51,5 +47,9 @@ Buenaventura road
 Buenaventura
 Buga
 Buga road
+Yopal
+Yopal road
+Sogamoso
+Leticia
 Santa Rosa
 Tabatinga

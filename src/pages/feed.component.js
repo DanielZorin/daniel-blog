@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import React, { useLayoutEffect } from "react";
+import { Link, useLocation, useNavigationType, useSearchParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { LoadingContainer } from "../components/loading-container.js";
 import { firebaseFetchPostFeed } from "../redux/firebase.js";
@@ -8,28 +8,57 @@ import Pagination from "../components/pagination.js";
 import { withBotSafeImages } from "../bot.js";
 
 const FeedPage = () => {
-  const [currentPage, setCurrentPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(1);
-  const [totalPosts, setTotalPosts] = useState(1);
+  const [params, setParams] = useSearchParams();
+  const { key } = useLocation();
+  const navigation = useNavigationType();
+  const page = Number(params.get("page"));
+  const currentPage = Number.isSafeInteger(page) && page > 0 ? page : 1;
   const { language } = useLanguage();
 
-  const { data, isLoading, isFetching } = useQuery({
+  const { data, isLoading } = useQuery({
     queryKey: ["feed", language, currentPage],
     queryFn: () => firebaseFetchPostFeed(language, currentPage),
     staleTime: Infinity,
   });
 
-  useEffect(() => {
-    if (data) {
-      setTotalPages(data.totalPages);
-      setTotalPosts(data.totalPosts);
-    }
-  }, [data]);
+  const positionKey = "feed:" + language + ":" + currentPage + ":" + key;
 
-  if (isLoading || isFetching) return <LoadingContainer />;
+  function rememberPosition(event) {
+    if (!event.target.closest("a")) return;
+    try {
+      sessionStorage.setItem(positionKey, String(window.scrollY));
+    } catch {
+      // Storage can be disabled by browser privacy settings.
+    }
+  }
+
+  useLayoutEffect(() => {
+    if (!data) return;
+    let top = 0;
+    if (navigation === "POP") {
+      try {
+        const saved = sessionStorage.getItem(positionKey);
+        if (saved === null) return;
+        top = Number(saved);
+      } catch {
+        return;
+      }
+    }
+    window.scrollTo({ top, behavior: "instant" });
+  }, [data, navigation, positionKey]);
+
+  function setCurrentPage(number) {
+    const next = new URLSearchParams(params);
+    if (number === 1) next.delete("page");
+    else next.set("page", number);
+    setParams(next);
+  }
+
+  if (isLoading) return <LoadingContainer />;
+  if (!data) return <p role="alert">{language === "ru" ? "Ошибка загрузки" : "Could not load feed"}</p>;
 
   return (
-    <div className="feed-page">
+    <div className="feed-page" onClickCapture={rememberPosition}>
       {data.posts.map((post, j) => (
         <div key={j} className="card feed-card">
           <div className="feed-card-title">
@@ -44,8 +73,8 @@ const FeedPage = () => {
       ))}
       <Pagination
         currentPage={currentPage}
-        totalPages={totalPages}
-        totalItems={totalPosts}
+        totalPages={data.totalPages}
+        totalItems={data.totalPosts}
         setCurrentPage={setCurrentPage}
       />
     </div>

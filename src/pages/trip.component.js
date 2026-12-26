@@ -1,4 +1,5 @@
-import React from "react";
+import React, { useRef } from "react";
+import { ReadingTools, TripNavigation } from "../components/trip-tools";
 import { useParams } from "react-router-dom";
 import useLanguage from "../redux/use-language.js";
 import { useQuery } from "@tanstack/react-query";
@@ -16,6 +17,7 @@ function withLazyImages(html) {
 }
 
 const TripPage = () => {
+  const article = useRef(null);
   let { tripId } = useParams();
   const { language } = useLanguage();
 
@@ -50,8 +52,8 @@ const TripPage = () => {
         <Helmet>
           <title>{data.title} - Daniel A. Zorin</title>
         </Helmet>
-        <div className="trip-article">
-          <h1>{data.title}</h1>
+        <article ref={article} className="trip-article">
+          <h1 tabIndex={-1}>{data.title}</h1>
           <div className="trip-dates">{data.dates}</div>
           {data.content.map((e, i) => {
             switch (e.type) {
@@ -69,6 +71,8 @@ const TripPage = () => {
                     alt=""
                     className="trip-photo"
                     src={botSafeImageSrc(e.src)}
+                    width={e.width}
+                    height={e.height}
                     loading="lazy"
                   />
                 );
@@ -90,7 +94,9 @@ const TripPage = () => {
                 return "";
             }
           })}
-        </div>
+        </article>
+        <ReadingTools key={tripId} article={article} language={language} />
+        <TripNavigation tripId={tripId} language={language} />
       </>
     );
   }

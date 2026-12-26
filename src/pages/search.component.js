@@ -1,129 +1,117 @@
 import React from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, useSearchParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
-import { LoadingContainer } from "../components/loading-container.js";
-import { firebaseFetchAllPostsForSearch } from "../redux/firebase.js";
+import { LoadingContainer } from "../components/loading-container";
+import { firebaseFetchAllPostsForSearch, firebaseFetchContents, firebaseFetchPage } from "../redux/firebase";
+import { buildIndex, matches } from "../search-index";
+import { cardPreviewSrc } from "../card-preview";
 
-const stripHtml = (html) => {
-  if (!html) return "";
-  return String(html).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+const russian = {
+  Europe: "Европа", Asia: "Азия", Africa: "Африка", Oceania: "Океания",
+  "North America": "Северная Америка", "South America": "Южная Америка",
+  trip: "Путевые заметки", guide: "Обзоры", other: "Другое",
 };
+const english = { trip: "Travel notes", guide: "Guides", other: "Other" };
 
-/** Post ID for URL: Firebase key may be "en-buenos-aires-c10-11", route expects "buenos-aires-c10-11". */
-const postIdForUrl = (id, lang) =>
-  id && lang && id.startsWith(lang + "-") ? id.slice((lang + "-").length) : id;
+function highlight(text, term) {
+  if (!term) return text;
+  const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return text.split(new RegExp("(" + escaped + ")", "gi"))
+    .map((part, i) => i % 2 ? <mark key={i}>{part}</mark> : part);
+}
 
-/** Use only the title for the current language when title contains " / " (e.g. "RU / EN"). */
-const titleForLanguage = (title, lang) => {
-  if (!title || !title.includes(" / ")) return title || "";
-  const parts = title.split(" / ").map((s) => s.trim());
-  return lang === "en" ? (parts[1] ?? parts[0]) : (parts[0] ?? parts[1]);
-};
+function snippet(entry, term) {
+  const query = term.toLowerCase();
+  const text = entry.body.toLowerCase().includes(query) ? entry.body : entry.preview || entry.body;
+  const start = Math.max(0, text.toLowerCase().indexOf(query) - 75);
+  const end = start + Math.max(200, term.length + 100);
+  return <>{start > 0 && "…"}{highlight(text.slice(start, end), term)}{end < text.length && "…"}</>;
+}
 
-/** Turn post content (string or trip array) into one searchable plain-text string. */
-const contentToSearchText = (content) => {
-  if (!content) return "";
-  if (typeof content === "string") return stripHtml(content);
-  if (!Array.isArray(content)) return "";
-  return content
-    .filter((e) => e && (e.type === "text" || e.type === "section"))
-    .map((e) => stripHtml(e.src || ""))
-    .join(" ");
-};
-
-/** Build a short snippet with the first match highlighted in <b>. */
-const buildSnippet = (text, query, maxLen = 300) => {
-  const plain = stripHtml(text);
-  if (!plain) return "";
-  const q = query.trim();
-  if (!q) return plain.length <= maxLen ? plain : plain.slice(0, maxLen) + "...";
-  const lower = plain.toLowerCase();
-  const lowerQ = q.toLowerCase();
-  const idx = lower.indexOf(lowerQ);
-  if (idx === -1) return plain.length <= maxLen ? plain : plain.slice(0, maxLen) + "...";
-  const start = Math.max(0, idx - 80);
-  const end = Math.min(plain.length, idx + q.length + 80);
-  let snippet = (start > 0 ? "..." : "") + plain.slice(start, end) + (end < plain.length ? "..." : "");
-  // Highlight all case-insensitive occurrences of query in snippet
-  const re = new RegExp("(" + q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "\\s+") + ")", "gi");
-  snippet = snippet.replace(re, "<b>$1</b>");
-  return snippet;
-};
-
-const SearchPage = () => {
+export default function SearchPage() {
   const { lang, query } = useParams();
-  const language = lang || "en";
-
-  const { data: posts = [], isLoading, isFetching } = useQuery({
-    queryKey: ["searchIndex", language],
-    queryFn: () => firebaseFetchAllPostsForSearch(language),
+  const ru = lang === "ru";
+  const labels = ru ? russian : english;
+  const [params, setParams] = useSearchParams();
+  const filters = Object.fromEntries(params);
+  const term = (filters.q ?? query ?? "").trim();
+  const { data: index = [], isLoading, isError } = useQuery({
+    queryKey: ["searchIndex", lang],
+    queryFn: async () => {
+      const [posts, contents, countries] = await Promise.all([
+        firebaseFetchAllPostsForSearch(lang), firebaseFetchContents(lang), firebaseFetchPage("country_list", lang)
+      ]);
+      return buildIndex(posts, contents || [], countries || [], lang);
+    },
     staleTime: 5 * 60 * 1000,
   });
+  if (isLoading) return <LoadingContainer />;
+  if (isError) return <p role="alert">{ru ? "Ошибка загрузки поиска." : "Could not load search data."}</p>;
 
-  const trimmedQuery = (query || "").trim();
-  const results = React.useMemo(() => {
-    if (!trimmedQuery) return [];
-    const lowerQ = trimmedQuery.toLowerCase();
-    const filtered = posts.filter((p) => {
-      const inTitle = (p.title || "").toLowerCase().includes(lowerQ);
-      const inPreview = (stripHtml(p.preview) || "").toLowerCase().includes(lowerQ);
-      const fullText = contentToSearchText(p.content);
-      const inContent = fullText.toLowerCase().includes(lowerQ);
-      return inTitle || inPreview || inContent;
-    });
-    return filtered.sort((a, b) => new Date(b.date) - new Date(a.date));
-  }, [posts, trimmedQuery]);
-
-  if (isLoading || isFetching) return <LoadingContainer />;
-
-  const noQuery = !trimmedQuery;
-  const noResults = !noQuery && results.length === 0;
-
-  return (
-    <div className="search-results">
-      <h1 className="page-title mb-4">
-        {language === "ru" ? "Поиск" : "Search"}
-        {trimmedQuery && `: "${trimmedQuery}"`}
-      </h1>
-
-      {noQuery && (
-        <p className="country-list-cities">
-          {language === "ru" ? "Введите запрос в поле поиска справа." : "Enter a query in the search box on the right."}
-        </p>
-      )}
-
-      {noResults && (
-        <p className="country-list-cities">
-          {language === "ru" ? "Ничего не найдено." : "No results found."}
-        </p>
-      )}
-
-      {!noQuery && !noResults && (
-        <ul className="space-y-4">
-          {results.map((entry) => (
-            <li key={entry.id} className="card feed-card">
-              <p className="feed-card-title">
-                <Link className="tripLink" to={`/${language}/post/${postIdForUrl(entry.id, language)}`}>
-                  {titleForLanguage(entry.title, language)}
-                </Link>
-              </p>
-              {entry.date && <div className="feed-card-date">{entry.date}</div>}
-              <p
-                className="searchResultText mt-1"
-                dangerouslySetInnerHTML={{
-                  __html: (() => {
-                    const fullText = contentToSearchText(entry.content);
-                    const inContent = fullText.toLowerCase().includes(trimmedQuery.toLowerCase());
-                    return buildSnippet(inContent ? fullText : entry.preview || "", trimmedQuery);
-                  })(),
-                }}
-              />
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
+  const change = (key, value) => {
+    const next = new URLSearchParams(params);
+    if (value || key === "q") next.set(key, value);
+    else next.delete(key);
+    if (key === "continent") next.delete("country");
+    if (key === "country" || key === "continent") next.delete("city");
+    if (key !== "limit") next.delete("limit");
+    setParams(next, { replace: true });
+  };
+  const values = items => [...new Set(items.filter(Boolean))].sort((a,b) => a.localeCompare(b, lang));
+  const regional = index.filter(p => matches(p, {continent: filters.continent}));
+  const local = regional.filter(p => matches(p, {country: filters.country}));
+  const transport = values(index.flatMap(p => p.transport));
+  const results = local.filter(p => matches(p, {...filters, q: term}));
+  const limit = Math.max(20, Number(filters.limit) || 20);
+  const select = (key, label, options) => (
+    <label>{label}
+      <select value={filters[key] || ""} onChange={e => change(key, e.target.value)}>
+        <option value="">{ru ? "Все" : "All"}</option>
+        {options.map(value => <option key={value} value={value}>{labels[value] || value}</option>)}
+      </select>
+    </label>
   );
-};
-
-export default SearchPage;
+  return (
+    <section className="search-results">
+      <h1 className="page-title mb-4">{ru ? "Поиск" : "Search"}</h1>
+      <div className="card search-filters">
+        <label className="search-keywords">{ru ? "Ключевые слова" : "Keywords"}
+          <input type="search" value={filters.q ?? query ?? ""} onChange={e => change("q", e.target.value)} />
+        </label>
+        {select("type", ru ? "Тип записи" : "Post type", ["trip", "guide", "other"])}
+        {select("continent", ru ? "Континент" : "Continent", values(index.map(p => p.continent)))}
+        {select("country", ru ? "Страна" : "Country", values(regional.map(p => p.country)))}
+        {select("city", ru ? "Город" : "City", values(local.flatMap(p => p.cities)))}
+        {select("year", ru ? "Год" : "Year", values(index.map(p => p.date.slice(0,4))).reverse())}
+        {["from","to"].map(key => (
+          <label key={key}>{key === "from" ? (ru ? "С" : "From") : (ru ? "По" : "To")}
+            <input type="date" value={filters[key] || ""} onChange={e => change(key, e.target.value)} />
+          </label>
+        ))}
+        {transport.length > 0 && select("transport", ru ? "Транспорт" : "Transport", transport)}
+      </div>
+      <div className="flex justify-between my-4">
+        <span role="status">{ru ? "Найдено" : "Results"} · {results.length}</span>
+        <Link className="tripLink" to={`/${lang}/search`}>{ru ? "Сбросить" : "Clear all"}</Link>
+      </div>
+      {!results.length && <p>{ru ? "Ничего не найдено." : "No results found."}</p>}
+      <ul className="space-y-4">
+        {results.slice(0,limit).map(entry => (
+          <li key={entry.id}>
+            <Link to={`/${lang}/post/${entry.id}`} className="card feed-card search-hit">
+              <img alt="" src={cardPreviewSrc(entry.image)} />
+              <div>
+                <h2 className="feed-card-title">{highlight(entry.title, term)}</h2>
+                <div className="feed-card-date">{entry.date} · {labels[entry.type]}</div>
+                <p className="searchResultText">{snippet(entry, term)}</p>
+              </div>
+            </Link>
+          </li>
+        ))}
+      </ul>
+      {results.length > limit && <button className="tripLink my-4" onClick={() => change("limit", limit + 20)}>
+        {ru ? "Показать ещё" : "Show more"}
+      </button>}
+    </section>
+  );
+}

@@ -43,7 +43,6 @@ export function Pagination({
   const handlePageClick = (pageNumber) => {
     if (typeof pageNumber === 'number') {
       setCurrentPage(pageNumber)
-      window.scrollTo(0, 0)
     }
   }
 

@@ -4,6 +4,7 @@ import firebase_admin
 from firebase_admin import credentials, db
 import pyuca
 import datetime
+from generate_sitemap import generate_sitemap
 
 
 links = {}
@@ -123,7 +124,11 @@ def load_trip(name, lang="ru"):
             bookmark += 1
             part = 1
         if tag.name == "img":
-            result["content"].append({"type": "image", "src": tag["src"]})
+            image = {"type": "image", "src": tag["src"]}
+            width, height = tag.get("width", ""), tag.get("height", "")
+            if width.isdecimal() and height.isdecimal() and int(width) and int(height):
+                image.update(width=int(width), height=int(height))
+            result["content"].append(image)
         if tag.name == "center":
             result["content"].append({"type": "separator", "bookmark": "#book" + str(bookmark)})
             part += 1
@@ -139,7 +144,8 @@ def load_trip(name, lang="ru"):
         if e["type"] != "image":
             preview.append(e["src"])
         else:
-            result["preview"] = "<br/>".join(preview) + "<br/>" + "<img src=\"" + e["src"] + "\">"
+            dimensions = f' width="{e["width"]}" height="{e["height"]}"' if "width" in e else ""
+            result["preview"] = "<br/>".join(preview) + f'<br/><img src="{e["src"]}"{dimensions}>'
             break
     if not "preview" in result:
         result["preview"] = "<br/>".join(preview)
@@ -240,19 +246,6 @@ def prepare_list(lang = "ru"):
     #f.write(contents)
     #f.close()  
     return names, result
-
-def generate_sitemap(posts):
-    links = []
-    for lang in ["en", "ru"]:
-        res = ["", "map", "list", "plans", "contacts"]
-        for trip in posts.keys():
-            res.append(trip[3:])
-        for t in res:
-            links.append(lang + "/post/" + t)
-    res = ["http://danielzorin.mywire.org/" + s for s in links]
-    f = open("./public/sitemap.txt", "w")
-    f.write("\n".join(res))
-    f.close()
 
 def prepare_all(lang = "ru"):
     country_names, country_list = prepare_list(lang)
@@ -410,4 +403,4 @@ if __name__ == "__main__":
         key = posts[post]["language"] + "/posts/" + post
         ref.update({key: posts[post]})
         
-    generate_sitemap(posts)
+    generate_sitemap()

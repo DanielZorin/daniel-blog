@@ -1,41 +1,23 @@
-import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import useLanguage from "../redux/use-language.js";
 
 export function SearchBox() {
-  const [search, setSearch] = useState("");
   const { language } = useLanguage();
   const navigate = useNavigate();
-  const lang = language || "en";
-  const trimmed = search.trim();
-  const searchUrl = trimmed ? `/${lang}/search/${encodeURIComponent(trimmed)}` : null;
-
-  const handleSubmit = (e) => {
-    e?.preventDefault();
-    if (trimmed) navigate(`/${lang}/search/${encodeURIComponent(trimmed)}`);
-  };
-
+  const path = "/" + (language || "en") + "/search";
+  const ru = language === "ru";
   return (
-    <form onSubmit={handleSubmit} className="searchBox flex">
-      <input
-        type="text"
-        className="search-input flex-grow min-w-0"
-        value={search}
-        onChange={(e) => setSearch(e.target.value)}
-        placeholder={lang === "ru" ? "Поиск…" : "Search…"}
-        aria-label={lang === "ru" ? "Поиск" : "Search"}
-      />
-      {searchUrl ? (
-        <Link to={searchUrl}>
-          <button type="button" className="searchButton" aria-label={lang === "ru" ? "Искать" : "Search"}>
-            &#x1F50D;
-          </button>
-        </Link>
-      ) : (
-        <button type="submit" className="searchButton" aria-label={lang === "ru" ? "Искать" : "Search"} disabled>
-          &#x1F50D;
-        </button>
-      )}
-    </form>
+    <>
+      <form className="searchBox flex" onSubmit={event => {
+        event.preventDefault();
+        const term = event.currentTarget.elements.keyword.value.trim();
+        navigate(path + (term ? "?q=" + encodeURIComponent(term) : ""));
+      }}>
+        <input name="keyword" type="search" className="search-input flex-grow min-w-0"
+          placeholder={ru ? "Поиск…" : "Search…"} aria-label={ru ? "Поиск" : "Search"} />
+        <button type="submit" className="searchButton" aria-label={ru ? "Искать" : "Search"}>🔍</button>
+      </form>
+      <Link className="tripLink text-sm" to={path}>{ru ? "Расширенный поиск" : "Advanced search"}</Link>
+    </>
   );
 }

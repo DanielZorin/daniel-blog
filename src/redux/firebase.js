@@ -90,6 +90,8 @@ export const firebaseFetchAllPostsForSearch = async (lang = "ru") => {
     preview: data.preview || "",
     date: data.date || "",
     content: data.content,
+    post_type: data.post_type,
+    transport: data.transport || data.transport_type,
   }));
 };
 
