@@ -1,46 +1,62 @@
 Links that could not be fixed automatically.
 
 backend-data/guides/en-guide-mongolia.html
-  line 24: href="" ("historical cities of Russia") - no known target
+  line 24: href="" ("historical cities of Russia") - remove the link
+    Kyakhta is considered one of the ~40 historical cities of Russia, of all the ones I have seen, it is the least impressive. Here is the border with Mongolia.
 
 backend-data/guides/ru-guide-india.html
-  line 165: href="" ("почитайте мой рассказ") - no known target
-  line 167: href="" ("Францию") - no known target
-  line 167: href="" ("Швецию") - no known target
-  line 167: href="href" ("Бангладеш") - no known target
+  line 165: href="" ("почитайте мой рассказ") - yangon
+    Про Индию много негативных отзывов из серии "Как шокируют кучи мусора на улицах", вероятно, потому что туда нередко приезжают люди, ранее не бывавшие в подобных местах, а на контрасте с Европой Индия выглядит шокирующе. Я же напротив, первые дни удивлялся, какая это обычная страна. Ну в Мьянме на улицах грязнее, трущобы на Филиппинах круче, не говоря уже про Гаити. Насколько мало в Индии необычного колорита, только коровы по улицам ходят, а что-то еще оригинальное найти очень сложно, не то, что в Янгоне (почитайте мой рассказ). Я бы сравнил путешествие по Индии с путешествием по маленьким провинциальным промышленным полузаброшенным городам России с населением 10-20 тысяч человек: красота городских пейзажей и спектр развлечений примерно на одном уровне.
+
+  line 167: href="" ("Швецию") - remove the link
+  line 167: href="" ("Францию") - remove the link
+  line 167: href="href" ("Бангладеш") - remove the link
+    Но все же кое-чему меня Индия в итоге научила. Вот в Швецию или Францию можно ездить, чтобы посмотреть, как правильно обустроить жизнь, чтобы было комфортно и уютно. А Индия - это Швеция наоборот, полное собрание примеров того, как жить нельзя. Вы можете возразить: "Так в Бангладеш то же самое!". На это я отвечу, что, во-первых, не совсем то же самое, а во-вторых, с Бангладеш, Восточного Тимора, Гаити и прочих жоп мира спрос небольшой: это маленькие страны без полезных ресурсов на краю света, а Индия вроде как вторая страна мира по населению и усиленно претендует на статус одной из мировых держав, это другая весовая категория.
 
 backend-data/guides/ru-guide-mongolia.html
-  line 25: href="" ("исторических городов России") - no known target
+  line 25: href="" ("исторических городов России") - remove the link
+    Кяхта считается одним из ~40 исторических городов России, из всех, что я видел, она впечатляет меньше всего. Здесь находится граница с Монголией.
 
 backend-data/trip-en/eswatini.html
-  line 166: href="/en/trip/morocco" ("Morocco") - candidates: morocco1, morocco2
+  line 166: href="/en/trip/morocco" ("Morocco") - morocco1
+    Eswatini is an absolute monarchy. Besides it, there are only two other monarchies in Africa: Morocco and not far from here, little Lesotho, where you need a visa. In Eswatini, the king still has full power. Many are dissatisfied with this, periodic riots occur, the latest in 2021 with a harsh crackdown on protests and even casualties. The king lives in grand style: he has 15 wives and 36 children. Once a year there is a reed festival (Umhlanga), where very skimpily dressed girls dance. The king periodically selects a new wife from among the participants.
 
 backend-data/trip-en/prague.html
-  line 78: href="/en/trip/budapest" ("Budapest") - candidates: hungary, szeged, zalaegerszeg, budapest2014, budapest2015
+  line 78: href="/en/trip/budapest" ("Budapest") - budapest2014
+    The architecture of Prague as a whole looks something like this, it has many similarities with other cities of Austria-Hungary, including Vienna and Budapest.
 
 backend-data/trip-en/scotland.html
-  line 566: href="/en/trip/budapest" ("Budapest") - candidates: hungary, szeged, zalaegerszeg, budapest2014, budapest2015
+  line 566: href="/en/trip/budapest" ("Budapest") - budapest2014
+    The third metro in the world was built in Glasgow, after London and Budapest.
 
 backend-data/trip-en/tahiti.html
-  line 114: href="/en/trip/cambodia" ("Cambodia") - candidates: sihanoukville, angkor
+  line 114: href="/en/trip/cambodia" ("Cambodia") - sihanoukville
+    A kilometer pillar, as in all French colonies from Saint Martin to Cambodia
 
 backend-data/trip-en/yunnan.html
-  line 90: href="/en/trip/indonesia-3" ("Indonesia") - candidates: indonesia-1, indonesia-2
+  line 90: href="/en/trip/indonesia-3" ("Indonesia") - remove the link
+    Communications are outside, there is barbed wire on the fence. Just like in Indonesia!
 
 backend-data/trip-ru/eswatini.html
-  line 166: href="/ru/trip/morocco" ("Марокко") - candidates: morocco1, morocco2
+  line 166: href="/ru/trip/morocco" ("Марокко") - morocco1
+    Эсватини - абсолютная монархия. Кроме него, в Африке еще только две монархии: Марокко и недалеко отсюда маленькое Лесото, куда нужна виза. В Эсватини король до сих пор имеет всю полноту власти. Этим многие недовольны, периодические происходят беспорядки, последние - в 2021 году с жестким разгоном протестов и даже жертвами. Король живет на широкую ногу: у него 15 жен и 36 детей. Раз в год происходит праздник тростника (Umhlanga), на котором весьма откровенно одетые девочки танцуют. Король периодически выбирает из участниц новую жену.
 
 backend-data/trip-ru/prague.html
-  line 77: href="/ru/trip/budapest" ("Будапешт") - candidates: hungary, szeged, zalaegerszeg, budapest2014, budapest2015
+  line 77: href="/ru/trip/budapest" ("Будапешт") - budapest2014
+    Архитектура Праги в целом выглядит как-то так, тут есть много общего с другими городами Австро-Венгрии, включая Вену и Будапешт.
 
 backend-data/trip-ru/scotland.html
-  line 563: href="/ru/trip/budapest" ("Будапешта") - candidates: hungary, szeged, zalaegerszeg, budapest2014, budapest2015
+  line 563: href="/ru/trip/budapest" ("Будапешта") - budapest2014
+    В Глазго было построено третье метро в мире, после Лондона и Будапешта.
 
 backend-data/trip-ru/tahiti.html
-  line 113: href="/ru/trip/cambodia" ("Камбоджи") - candidates: sihanoukville, angkor
+  line 113: href="/ru/trip/cambodia" ("Камбоджи") - sihanoukville
+    Километровый столб, как во всех французских колониях от Сен-Мартена до Камбоджи
 
 backend-data/trip-ru/vladivostok.html
-  line 243: href="/ru/trip/saint-petersburg" ("Рыбацкого") - candidates: petersburg, karelia, vyborg (English version links to vyborg)
+  line 243: href="/ru/trip/saint-petersburg" ("Рыбацкого") - vyborg
+    Аналог Южного Бутово, Рыбацкого, Троещины и тому подобных районов во Владивостоке называется мыс Чуркин. Сейчас этот район оказался практически в центре города, так как ровно туда построили Золотой мост.
 
 backend-data/trip-ru/yunnan.html
-  line 89: href="/ru/trip/indonesia-3" ("Индонезия") - candidates: indonesia-1, indonesia-2
+  line 89: href="/ru/trip/indonesia-3" ("Индонезия") - remove the link
+    Коммуникации снаружи, на заборе - колючая проволока. Прямо Индонезия!
