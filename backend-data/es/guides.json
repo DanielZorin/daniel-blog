@@ -27,6 +27,10 @@
         "date": "03/31/2023",
         "title": "Guía de viaje de los Emiratos Árabes Unidos y Omán"
     },
+    "new-year-2022": {
+        "date": "12/31/2022",
+        "title": "Resumen de 2022"
+    },
     "guide-saudi": {
         "date": "12/20/2022",
         "title": "Guía de viaje de Arabia Saudita"
@@ -47,6 +51,10 @@
         "date": "01/28/2022",
         "title": "Guía de viaje de Turquía"
     },
+    "new-year-2021": {
+        "date": "12/29/2021",
+        "title": "Resumen de 2021"
+    },
     "guide-panama": {
         "date": "11/16/2021",
         "title": "Guía de viaje de América Central"
@@ -63,6 +71,10 @@
         "date": "04/22/2021",
         "title": "Guía de viaje de Bolivia"
     },
+    "new-year-2020": {
+        "date": "12/31/2020",
+        "title": "Resumen de 2020"
+    },
     "guide-usa": {
         "date": "02/22/2020",
         "title": "Guía de viaje de los Estados Unidos de América"
@@ -70,6 +82,10 @@
     "guide-oceania": {
         "date": "02/09/2020",
         "title": "Guía de viaje de Oceanía"
+    },
+    "new-year-2019": {
+        "date": "12/30/2019",
+        "title": "Resumen de 2019"
     },
     "guide-uk": {
         "date": "10/18/2019",
@@ -91,6 +107,14 @@
         "date": "03/13/2019",
         "title": "Guía de viaje de Canadá"
     },
+    "new-year-2018": {
+        "date": "12/31/2018",
+        "title": "Resumen de 2018"
+    },
+    "new-year-2017": {
+        "date": "12/30/2017",
+        "title": "Resumen de 2017"
+    },
     "guide-japan": {
         "date": "12/19/2017",
         "title": "Guía de viaje de Japón"
@@ -106,6 +130,10 @@
     "guide-bangladesh": {
         "date": "06/27/2017",
         "title": "Guía de viaje de Bangladés"
+    },
+    "new-year-2016": {
+        "date": "12/30/2016",
+        "title": "Resumen de 2016"
     },
     "guide-dominicana": {
         "date": "11/30/2016",
@@ -147,6 +175,10 @@
         "date": "01/04/2016",
         "title": "Guía de viaje de Camboya"
     },
+    "new-year-2015": {
+        "date": "12/30/2015",
+        "title": "Resumen de 2015"
+    },
     "guide-thailand": {
         "date": "10/29/2015",
         "title": "Guía de viaje de Tailandia"
@@ -179,9 +211,21 @@
         "date": "01/15/2015",
         "title": "Guía de viaje de Mongolia y Siberia"
     },
+    "new-year-2014": {
+        "date": "12/31/2014",
+        "title": "Resumen de 2014"
+    },
     "guide-mexico": {
         "date": "12/02/2014",
         "title": "Guía de viaje de México"
+    },
+    "new-year-2013": {
+        "date": "12/30/2013",
+        "title": "Resumen de 2013"
+    },
+    "new-year-2023": {
+        "date": "12/30/2023",
+        "title": "Resumen de 2023"
     },
     "guide-iraq": {
         "date": "11/12/2023",
@@ -246,6 +290,18 @@
     "guide-portugal": {
         "date": "08/13/2024",
         "title": "Guía de viaje de Portugal"
+    },
+    "new-year-2024": {
+        "date": "12/31/2024",
+        "title": "Resumen de 2024"
+    },
+    "new-year-2025": {
+        "date": "12/31/2025",
+        "title": "Resumen de 2025"
+    },
+    "new-year-2026": {
+        "date": "12/31/2026",
+        "title": "Resumen de 2026"
     },
     "guide-switzerland": {
         "date": "06/01/2026",
