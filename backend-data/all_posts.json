@@ -311,12 +311,6 @@
         "title": "Китай - цена вопроса",
         "language": "ru"
     },
-    "ru-guide-poland": {
-        "date": "02/19/2015",
-        "name": "poland",
-        "title": "Восточная Европа - цена вопроса",
-        "language": "ru"
-    },
     "ru-guide-mongolia": {
         "date": "01/15/2015",
         "name": "guide-mongolia",
@@ -693,12 +687,6 @@
         "date": "05/02/2015",
         "title": "China travel guide",
         "name": "guide-china",
-        "language": "en"
-    },
-    "en-guide-poland": {
-        "date": "02/19/2015",
-        "title": "Eastern Europe travel guide",
-        "name": "guide-poland",
         "language": "en"
     },
     "en-guide-mongolia": {

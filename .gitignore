@@ -155,3 +155,10 @@ dmypy.json
 
 
 db.json
+/.photo-dimensions.jsonl
+/photo-dimensions.json
+/.prepare-state.json
+/.prepare-state.tmp
+/.firebase/
+/.firebaserc
+/google-key.json

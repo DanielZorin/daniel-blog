@@ -38,6 +38,14 @@ const Contacts = () => {
       <a href="https://www.facebook.com/daniel.zorin1">
         <span className="fa fa-facebook"></span> Daniel Zorin
       </a>
+
+      <a href="https://t.me/viva_la_libertad_carajo">
+        <span className="fa fa-telegram" aria-hidden="true"></span> Telegram
+      </a>
+
+      <a href="https://nomadmania.com/profile/911">
+        <span className="fa fa-globe" aria-hidden="true"></span> NomadMania
+      </a>
     </div>
   );
 };

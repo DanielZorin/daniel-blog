@@ -1,0 +1,46 @@
+Links that could not be fixed automatically.
+
+backend-data/guides/en-guide-mongolia.html
+  line 24: href="" ("historical cities of Russia") - no known target
+
+backend-data/guides/ru-guide-india.html
+  line 165: href="" ("почитайте мой рассказ") - no known target
+  line 167: href="" ("Францию") - no known target
+  line 167: href="" ("Швецию") - no known target
+  line 167: href="href" ("Бангладеш") - no known target
+
+backend-data/guides/ru-guide-mongolia.html
+  line 25: href="" ("исторических городов России") - no known target
+
+backend-data/trip-en/eswatini.html
+  line 166: href="/en/trip/morocco" ("Morocco") - candidates: morocco1, morocco2
+
+backend-data/trip-en/prague.html
+  line 78: href="/en/trip/budapest" ("Budapest") - candidates: hungary, szeged, zalaegerszeg, budapest2014, budapest2015
+
+backend-data/trip-en/scotland.html
+  line 566: href="/en/trip/budapest" ("Budapest") - candidates: hungary, szeged, zalaegerszeg, budapest2014, budapest2015
+
+backend-data/trip-en/tahiti.html
+  line 114: href="/en/trip/cambodia" ("Cambodia") - candidates: sihanoukville, angkor
+
+backend-data/trip-en/yunnan.html
+  line 90: href="/en/trip/indonesia-3" ("Indonesia") - candidates: indonesia-1, indonesia-2
+
+backend-data/trip-ru/eswatini.html
+  line 166: href="/ru/trip/morocco" ("Марокко") - candidates: morocco1, morocco2
+
+backend-data/trip-ru/prague.html
+  line 77: href="/ru/trip/budapest" ("Будапешт") - candidates: hungary, szeged, zalaegerszeg, budapest2014, budapest2015
+
+backend-data/trip-ru/scotland.html
+  line 563: href="/ru/trip/budapest" ("Будапешта") - candidates: hungary, szeged, zalaegerszeg, budapest2014, budapest2015
+
+backend-data/trip-ru/tahiti.html
+  line 113: href="/ru/trip/cambodia" ("Камбоджи") - candidates: sihanoukville, angkor
+
+backend-data/trip-ru/vladivostok.html
+  line 243: href="/ru/trip/saint-petersburg" ("Рыбацкого") - candidates: petersburg, karelia, vyborg (English version links to vyborg)
+
+backend-data/trip-ru/yunnan.html
+  line 89: href="/ru/trip/indonesia-3" ("Индонезия") - candidates: indonesia-1, indonesia-2

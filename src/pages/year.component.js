@@ -32,7 +32,7 @@ const YearPage = () => {
           .map((entry) => (
             <div className="tripCard">
               {entry.link ? (
-                <Link to={"../" + entry.link}>
+                <Link to={`/${language}/${entry.link}`}>
                   <img alt={entry.name} src={cardPreviewSrc(entry.preview)} className="tripImage" />
                   <div className="tripName">{entry.name}</div>
                 </Link>

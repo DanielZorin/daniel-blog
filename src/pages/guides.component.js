@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import useLanguage from "../redux/use-language";
 import { useQuery } from "@tanstack/react-query";
 import { LoadingContainer } from "../components/loading-container";
@@ -14,11 +15,11 @@ const fetchLocalFile = async (language) => {
   return result;
 };
 
-const CountryLink = ({ country }) => (
+const CountryLink = ({ country, language }) => (
   <div>
-    <a href={country.link} className="guide-country-link">
+    <Link to={`/${language}/${country.link}`} className="guide-country-link">
       {country.name}
-    </a>
+    </Link>
     {country.additional_info ? (
       <span className="guide-country-extra">: {country.additional_info}</span>
     ) : null}
@@ -60,21 +61,21 @@ const GuidesPage = () => {
                   {region.countries
                     .slice(0, Math.ceil(region.countries.length / 2))
                     .map((country, countryIndex) => (
-                      <CountryLink key={countryIndex} country={country} />
+                      <CountryLink key={countryIndex} country={country} language={language} />
                     ))}
                 </div>
                 <div>
                   {region.countries
                     .slice(Math.ceil(region.countries.length / 2))
                     .map((country, countryIndex) => (
-                      <CountryLink key={countryIndex} country={country} />
+                      <CountryLink key={countryIndex} country={country} language={language} />
                     ))}
                 </div>
               </div>
             ) : (
               <div className="guide-country-list">
                 {region.countries.map((country, countryIndex) => (
-                  <CountryLink key={countryIndex} country={country} />
+                  <CountryLink key={countryIndex} country={country} language={language} />
                 ))}
               </div>
             )}

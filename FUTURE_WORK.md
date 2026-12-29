@@ -1,69 +1,62 @@
 # Future work
 
-Make the travel archive feel like a personal atlas and photography journal. Keep the warm colors, serif headings, and chronological feed. Plan features for both English and Russian.
+Keep the chronological feed, warm colors, and serif headings. Design each feature for English and Russian, on mobile and desktop.
 
-## Suggested priorities
+The numbered sections suggest an implementation order. Each task appears once so the checklist stays easy to maintain.
 
-Start with the trip reading experience, then improve the homepage and build an interactive world map. These estimates are preliminary.
-
-| Priority | Improvement | Effort | Impact |
-| --- | --- | --- | --- |
-| 1 | Full-screen photo gallery | Low | Very high |
-| 4 | Improved country cards | Low | High |
-| 5 | Random trip | Very low | Medium |
-| 6 | Remember language and reading position | Low | High |
-| 7 | Homepage redesign | Medium | Very high |
-| 8 | Dark mode | Medium | High |
-| 9 | Interactive statistics | Medium | High |
-| 10 | Interactive world map | High | Very high |
-
-## Trip reading experience
+## 1. Make long trips easier to read
 
 - [ ] Open photos in a full-screen viewer with original-size viewing, swipe gestures, and keyboard navigation.
-- [ ] Generate a table of contents from existing section headings and bookmarks.
-- [ ] Save reading position per trip so readers can resume later.
-- [ ] Add shareable links to individual paragraphs and photos.
+- [ ] Build a table of contents from existing section headings and bookmarks. Hide it on trips without sections.
+- [ ] Save the reader’s position in each trip and offer to resume on their next visit.
+- [ ] Give individual photos and paragraphs stable links that readers can copy and share.
 
-## Homepage and visual design
+## 2. Help readers choose a trip
 
-- [ ] Feature a large travel photograph with a destination title and a link to the story.
-- [ ] Show totals for countries, cities, and years of travel from the archive.
+- [ ] Show a cover photo, destination, travel dates, photo count, and estimated reading time on country and year cards.
+- [ ] Mark unpublished trips with a localized “Coming soon” badge.
+- [ ] Add an “On this day” story when a trip falls on the same date in a previous year.
+- [ ] Tag stories gradually to build collections. Start with themes such as train journeys, islands, architecture, and border crossings. Later collections could cover memorable journeys, unusual destinations, the former Soviet Union, and trips around the world.
+
+## 3. Improve the homepage and language selection
+
+- [ ] Remember the selected language and open it on return visits. Keep the language switcher accessible.
+- [ ] Give the language selection screen a full-screen travel photograph.
+- [ ] Feature one large photograph on the homepage with the destination name and a link to the story.
 - [ ] Add continent shortcuts above the chronological feed.
 - [ ] Pair each recent post with a photo, title, date, country, and short excerpt.
-- [ ] Give the language selection screen a full-screen travel photograph and remember the selected language.
 - [ ] Use larger photos, smaller corner radii, subtler shadows, and gentle page transitions.
-- [ ] Add a dark mode for reading and viewing photography.
-- [ ] Show cover photos, destination names, dates, photo counts, and estimated reading times on country and year cards.
-- [ ] Mark upcoming trips with a “Coming soon” badge.
-- [ ] Consider country outlines or flags on a subtle background for cards without photos. Keep the local black square as a fallback.
 
-## Interactive world map
+## 4. Make stories easier to share and faster to load
 
-- [ ] Turn the static world map on the Stats page into a way to browse the archive.
-- [ ] Highlight visited countries and show names and trip counts on hover or tap.
-- [ ] Link countries to their travel notes and reveal cities as readers zoom in.
-- [ ] Let readers switch between visited countries and travel routes.
-- [ ] Add a year filter and a timeline slider showing how the visited area grew over time.
+- [ ] Generate a unique description, social sharing image, and structured article metadata for each published story.
+- [ ] Compare WebP and AVIF with the original photographs for file size and visible quality before choosing a delivery format.
 
-## Search and discovery
+## 5. Summarize the archive
 
-- [ ] Add a “Surprise me” button that opens a random published trip.
-- [ ] Feature an “On this day” story from the same date in a previous year.
-- [ ] Gradually tag stories for curated collections such as memorable journeys, unusual destinations, train journeys, islands, architecture, border crossings, the former Soviet Union, and around-the-world trips.
+Calculate shared metrics in `prepare.py` where the source data supports them. Count each trip once across language versions.
 
-## Statistics
-
-Calculate metrics in `prepare.py` where the source data supports them.
-
-- [ ] Show counters for countries visited, cities visited, and photographs published.
-- [ ] Chart trips per year with bars and new countries per year with a line.
+- [ ] Show countries, cities, and years of travel on the homepage. Include the total number of published photographs on the Stats page.
+- [ ] Chart trips per year with bars and newly visited countries per year with a line.
 - [ ] Show the distribution of visited countries by continent in a donut chart.
 - [ ] Rank the most visited countries and longest trips.
-- [ ] Add an interactive breakdown by transport type.
+- [ ] Add an interactive breakdown by transport type once the archive has consistent transport data.
 
-## Performance, navigation, and sharing
+## 6. Explore trips on a world map
 
-- [ ] Explore WebP and AVIF delivery while preserving photo quality.
-- [ ] Show lightweight blurred previews while photos load.
-- [ ] Check for broken photo links during content preparation.
-- [ ] Generate unique page descriptions, social sharing images, and structured article metadata.
+Start with country links on the Stats page. Add city and route details as geographic data becomes available.
+
+- [ ] Make the existing world map interactive. Highlight visited countries and show names and trip counts on hover, keyboard focus, or tap.
+- [ ] Link each country to its travel notes.
+- [ ] Reveal cities as readers zoom in.
+- [ ] Let readers switch between visited countries and travel routes.
+- [ ] Add a year filter and a timeline slider to show how the visited area grew over time.
+
+## New ideas for review
+
+These suggestions are outside the prioritized checklist.
+
+- [ ] **Jump to a city from search.** When a city matches a section heading, link directly to that section. Keep the article title linked to the beginning.
+- [ ] **Compare repeat visits.** On a city page, group visits by year so readers can see how a place changed between trips.
+- [ ] **Keep your place when switching languages.** Open the corresponding section of the translated trip when both versions share a bookmark.
+- [ ] **Show when guides were last updated.** Display the last editorial review date near prices and practical advice so readers can judge how current the information is.

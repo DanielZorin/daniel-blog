@@ -271,10 +271,9 @@ a.tripLink:hover,
   box-shadow: var(--shadow);
 }
 
-/* Legacy photos without a known ratio keep the same box before and after load. */
+/* Reserve space only until the browser knows the photo's natural dimensions. */
 :is(.trip-article, .guide-article, .feed-card-preview) img:not([width][height]):not([width="18"]):not([width="19"]) {
-  aspect-ratio: 4 / 3;
-  object-fit: contain;
+  aspect-ratio: auto 16 / 9;
 }
 
 .guide-article img[width="18"],

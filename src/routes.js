@@ -6,7 +6,7 @@ import ContentsPage from "./pages/contents.component.js";
 import TripPage from "./pages/trip.component.js";
 import YearPage from "./pages/year.component.js";
 import CountryPage from "./pages/country.component.js";
-import CitiesPage from "./pages/cities.component.js";
+import NotFoundPage from "./pages/not-found.component.js";
 import CountryListPage from "./pages/country-list.component.js";
 import { Route } from "react-router-dom";
 import SearchPage from "./pages/search.component";
@@ -102,11 +102,11 @@ const routes = createRoutesFromElements(
     <Route path="/:lang/post/:tripId" element={<TripPage />} />
     <Route exact path="/:lang/year/:year" element={<YearPage />} />
     <Route exact path="/:lang/country/:countryId" element={<CountryPage/>} />
-    <Route exact path="/:lang/cities/:countryId" element={<CitiesPage/>} />
     <Route exact path="/:lang/stats" element={<StatsPage />} />
     <Route exact path="/:lang/guides" element={<GuidesPage />} />
     <Route exact path="/:lang/list" element={<CountryListPage />} />
     <Route exact path="/:lang/search/:query?" element={<SearchPage/>} />
+    <Route path="/:lang/*" element={<NotFoundPage />} />
   </Route>
 );
 

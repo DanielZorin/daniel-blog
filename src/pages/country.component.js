@@ -1,5 +1,5 @@
 import React from "react";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import "./year.style.scss";
 import useLanguage from "../redux/use-language.js";
 import { useQuery } from "@tanstack/react-query";
@@ -39,10 +39,10 @@ const CountryPage = () => {
           .map((entry) => (
             <div className="tripCard">
               {entry.link ? (
-                <a href={"../" + entry.link}>
+                <Link to={`/${language}/${entry.link}`}>
                   <img src={cardPreviewSrc(entry.preview)} alt={entry.name} className="tripImage" />
                   <div className="tripName">{entry.name}</div>
-                </a>
+                </Link>
               ) : (
                 <>
                   <img src={cardPreviewSrc(entry.preview)} alt={entry.name} className="tripImage" />

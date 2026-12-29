@@ -79,6 +79,7 @@ https://danielzorin.mywire.org/en/post/bern
 https://danielzorin.mywire.org/en/post/biarritz
 https://danielzorin.mywire.org/en/post/bilbao
 https://danielzorin.mywire.org/en/post/blagoveshchensk
+https://danielzorin.mywire.org/en/post/bogota
 https://danielzorin.mywire.org/en/post/bolzano
 https://danielzorin.mywire.org/en/post/bordeaux
 https://danielzorin.mywire.org/en/post/borneo
@@ -248,7 +249,6 @@ https://danielzorin.mywire.org/en/post/guide-pakistan
 https://danielzorin.mywire.org/en/post/guide-panama
 https://danielzorin.mywire.org/en/post/guide-peru
 https://danielzorin.mywire.org/en/post/guide-philippines
-https://danielzorin.mywire.org/en/post/guide-poland
 https://danielzorin.mywire.org/en/post/guide-portugal
 https://danielzorin.mywire.org/en/post/guide-romania
 https://danielzorin.mywire.org/en/post/guide-saudi
@@ -401,6 +401,7 @@ https://danielzorin.mywire.org/en/post/mandalay
 https://danielzorin.mywire.org/en/post/mar-del-plata
 https://danielzorin.mywire.org/en/post/martinique
 https://danielzorin.mywire.org/en/post/mecca
+https://danielzorin.mywire.org/en/post/medellin
 https://danielzorin.mywire.org/en/post/melbourne
 https://danielzorin.mywire.org/en/post/mendoza
 https://danielzorin.mywire.org/en/post/mestia
@@ -784,6 +785,7 @@ https://danielzorin.mywire.org/ru/post/bern
 https://danielzorin.mywire.org/ru/post/biarritz
 https://danielzorin.mywire.org/ru/post/bilbao
 https://danielzorin.mywire.org/ru/post/blagoveshchensk
+https://danielzorin.mywire.org/ru/post/bogota
 https://danielzorin.mywire.org/ru/post/bolzano
 https://danielzorin.mywire.org/ru/post/bordeaux
 https://danielzorin.mywire.org/ru/post/borneo
@@ -956,7 +958,6 @@ https://danielzorin.mywire.org/ru/post/guide-panama
 https://danielzorin.mywire.org/ru/post/guide-paraguay
 https://danielzorin.mywire.org/ru/post/guide-peru
 https://danielzorin.mywire.org/ru/post/guide-philippines
-https://danielzorin.mywire.org/ru/post/guide-poland
 https://danielzorin.mywire.org/ru/post/guide-portugal
 https://danielzorin.mywire.org/ru/post/guide-romania
 https://danielzorin.mywire.org/ru/post/guide-saudi
@@ -1110,6 +1111,7 @@ https://danielzorin.mywire.org/ru/post/mandalay
 https://danielzorin.mywire.org/ru/post/mar-del-plata
 https://danielzorin.mywire.org/ru/post/martinique
 https://danielzorin.mywire.org/ru/post/mecca
+https://danielzorin.mywire.org/ru/post/medellin
 https://danielzorin.mywire.org/ru/post/melbourne
 https://danielzorin.mywire.org/ru/post/mendoza
 https://danielzorin.mywire.org/ru/post/mestia
