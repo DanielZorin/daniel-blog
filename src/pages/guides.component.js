@@ -5,6 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import { LoadingContainer } from "../components/loading-container";
 import { firebaseFetchPage } from "../redux/firebase";
 import { botSafeImageSrc } from "../bot";
+import { t } from "../i18n";
 
 const fetchLocalFile = async (language) => {
   const response = await fetch(`/guides-${language}.json`);
@@ -44,8 +45,8 @@ const GuidesPage = () => {
 
   return (
     <div className="guides-page">
-      <h1 className="page-title">{language === "ru" ? "Обзоры" : "Guides"}</h1>
-      {data.regions.map((region, index) => (
+      <h1 className="page-title">{t(language, "Обзоры", "Guides", "Guías")}</h1>
+      {(data?.regions || []).map((region, index) => (
         <div
           className={`guide-region${index % 2 !== 0 ? " is-reversed" : ""}`}
           key={index}

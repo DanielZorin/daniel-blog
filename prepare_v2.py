@@ -14,7 +14,6 @@ is missing, the current Firebase contents are downloaded once to build it.
 """
 
 import argparse
-import datetime
 import functools
 import hashlib
 import json
@@ -27,13 +26,12 @@ import tqdm
 from firebase_admin import credentials, db
 
 from generate_sitemap import generate_sitemap
-from prepare import get_final_date, prepare_all
+from prepare import LANGUAGES, build_posts, prepare_all
 
 ROOT = Path(__file__).resolve().parent
 STATE_FILE = ROOT / ".prepare-state.json"
 DATABASE_URL = "https://homepage-d40ae.firebaseio.com/"
-LANGUAGES = ("en", "ru")
-PAGES = ("guides",)
+PAGES = {"guides": "guides-page.json"}
 META_KEYS = ("guides", "contents", "country_list", "cities", "plans", "post-count")
 BATCH_BYTES = 8 * 1024 * 1024
 
@@ -43,63 +41,28 @@ def load_json(path, encoding="utf-8"):
         return json.load(f)
 
 
-def build_posts(trips):
-    posts = {}
-    for trip, post in trips["ru"].items():
-        post = dict(post)
-        post["id"] = trip
-        post["language"] = "ru"
-        post["date"] = get_final_date(post["dates"]).isoformat()
-        posts["ru-" + trip] = post
-    for trip, post in trips["en"].items():
-        post = dict(post)
-        post["id"] = trip
-        post["language"] = "en"
-        post["date"] = posts["ru-" + trip]["date"]
-        posts["en-" + trip] = post
-
-    guides = load_json("backend-data/all_posts.json")
-    for guide, post in guides.items():
-        post["id"] = post["name"]
-        post["post_type"] = "other"
-        post["date"] = datetime.datetime.strptime(post["date"], "%m/%d/%Y").date().isoformat()
-        try:
-            f = open("backend-data/guides/" + guide + ".html", "r", encoding="utf-8")
-        except OSError:
-            continue
-        with f:
-            post["content"] = f.read()
-        i = post["content"].find("<img")
-        i2 = post["content"][i + 1:].find(">")
-        post["preview"] = post["content"][:i + i2 + 3]
-        posts[guide] = post
-    return posts
-
-
 def build_entries():
     """Return {firebase_path: value} for everything prepare.py publishes."""
-    # prepare_list builds a new Collator for every country, which is slow.
+    # Reuse one Collator across languages, since building it is slow.
     if not hasattr(pyuca.Collator, "cache_info"):
         pyuca.Collator = functools.lru_cache(pyuca.Collator)
 
     entries = {}
-    for page in PAGES:
+    for page, name in PAGES.items():
         for lang in LANGUAGES:
-            entries[f"{lang}/{page}"] = load_json(f"backend-data/pages/{page}-{lang}.json")
+            entries[f"{lang}/{page}"] = load_json(f"backend-data/{lang}/{name}")
 
     trips = {}
-    for lang in ("ru", "en"):
-        data = prepare_all(lang)
+    for lang in LANGUAGES:
+        data = prepare_all(lang, trips.get("ru") if lang == "es" else None)
         trips[lang] = data.pop("trips")
         for key, value in data.items():
             entries[f"{lang}/{key}"] = value
-    entries["ru/plans"] = load_json("backend-data/plans-ru.json")
-    # prepare.py opens this file with the default encoding.
-    entries["en/plans"] = load_json("backend-data/plans-en.json", encoding=None)
+        entries[f"{lang}/plans"] = load_json(f"backend-data/{lang}/plans.json")
 
     posts = build_posts(trips)
     for lang in LANGUAGES:
-        entries[f"{lang}/post-count"] = len(posts) / 2
+        entries[f"{lang}/post-count"] = sum(1 for post in posts.values() if post["language"] == lang)
     for key, post in posts.items():
         entries[f"{post['language']}/posts/{key}"] = post
     return entries

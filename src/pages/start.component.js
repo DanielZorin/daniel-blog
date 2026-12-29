@@ -10,6 +10,7 @@ const StartPage = () => {
         <div className="start-actions">
           <a href="/en">English</a>
           <a href="/ru">Русский</a>
+          <a href="/es">Español</a>
         </div>
       </div>
     </div>

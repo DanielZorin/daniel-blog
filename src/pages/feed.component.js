@@ -6,6 +6,7 @@ import { firebaseFetchPostFeed } from "../redux/firebase.js";
 import useLanguage from "../redux/use-language.js";
 import Pagination from "../components/pagination.js";
 import { withBotSafeImages } from "../bot.js";
+import { t } from "../i18n";
 
 const FeedPage = () => {
   const [params, setParams] = useSearchParams();
@@ -55,10 +56,13 @@ const FeedPage = () => {
   }
 
   if (isLoading) return <LoadingContainer />;
-  if (!data) return <p role="alert">{language === "ru" ? "Ошибка загрузки" : "Could not load feed"}</p>;
+  if (!data) return <p role="alert">{t(language, "Ошибка загрузки", "Could not load feed", "No se pudieron cargar las publicaciones")}</p>;
 
   return (
     <div className="feed-page" onClickCapture={rememberPosition}>
+      {!data.totalPosts && (
+        <p className="country-list-cities">{t(language, "Пока нет записей.", "No posts yet.", "Todavía no hay publicaciones.")}</p>
+      )}
       {data.posts.map((post, j) => (
         <div key={j} className="card feed-card">
           <div className="feed-card-title">
@@ -67,7 +71,7 @@ const FeedPage = () => {
           <div className="feed-card-date">{post.date}</div>
           <div className="feed-card-preview" dangerouslySetInnerHTML={{ __html: withBotSafeImages(post.preview.replace(/\n/g, "<br/>")) }}></div>
           <Link className="feed-card-more" to={`/${language}/post/${post.id}`}>
-            {language === "en" ? "Read more" : "Читать дальше"}
+            {t(language, "Читать дальше", "Read more", "Leer más")}
           </Link>
         </div>
       ))}

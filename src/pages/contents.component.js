@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { LoadingContainer } from "../components/loading-container.js";
 import { firebaseFetchContents } from "../redux/firebase.js";
 import useLanguage from "../redux/use-language.js";
+import { t } from "../i18n";
 
 const ContentsPage = () => {
   const { language } = useLanguage();
@@ -24,7 +25,7 @@ const ContentsPage = () => {
 
   return (
     <>
-      <h1 className="page-title mb-4">{language === "ru" ? "Хронология" : "History"}</h1>
+      <h1 className="page-title mb-4">{t(language, "Хронология", "History", "Historial")}</h1>
       <div className="page-block">
       {years.map((year, j) => (
         <div key={j} className="history-year">

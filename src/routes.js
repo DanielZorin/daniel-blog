@@ -44,6 +44,8 @@ function Layout() {
 
   // SPA navigations do not reload the page, so send a GA4 pageview on each route.
   // Live search edits update the URL without recording each keystroke.
+  const prefix = location.pathname.split("/")[1];
+  const pageLanguage = ["ru", "es"].includes(prefix) ? prefix : "en";
   const page = location.pathname.includes("/search") ? location.pathname : location.pathname + location.search;
   useEffect(() => {
     ReactGA.send({ hitType: "pageview", page, title: document.title });
@@ -86,7 +88,7 @@ function Layout() {
           </div>
         )}
       </div>
-      <Helmet>
+      <Helmet htmlAttributes={{ lang: pageLanguage }}>
         <title>Daniel A. Zorin</title>
       </Helmet>
     </div>

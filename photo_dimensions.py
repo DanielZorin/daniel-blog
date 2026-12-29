@@ -51,8 +51,8 @@ def add_dimensions(html, sizes):
 
 def update_html(sizes, data=DATA):
     changed = 0
-    for folder in ("trip-en", "trip-ru", "guides"):
-        for path in (data / folder).glob("*.html"):
+    for section in ("trips", "guides"):
+        for path in data.glob(f"*/{section}/*.html"):
             original = path.read_bytes().decode("utf-8")
             updated = add_dimensions(original, sizes)
             if updated != original:

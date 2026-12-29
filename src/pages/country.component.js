@@ -7,6 +7,7 @@ import { firebaseFetchContents } from "../redux/firebase.js";
 import { LoadingContainer } from "../components/loading-container.js";
 import { Helmet } from "react-helmet";
 import { cardPreviewSrc } from "../card-preview.js";
+import { t } from "../i18n";
 
 const CountryPage = () => {
   let { countryId } = useParams();
@@ -19,7 +20,7 @@ const CountryPage = () => {
 
   if (isLoading || isFetching) return <LoadingContainer />;
 
-  const matches = data.filter(
+  const matches = (data || []).filter(
     (post) => post.country_eng?.toLowerCase() === countryId.toLowerCase()
   );
   const countryName = matches[0]?.country_rus || countryId;
@@ -31,7 +32,7 @@ const CountryPage = () => {
       <h1 className="page-title mb-4">{countryName}</h1>
       {matches.length === 0 ? (
         <p className="country-list-cities">
-          {language === "ru" ? "Поездки не найдены." : "No trips found."}
+          {t(language, "Поездки не найдены.", "No trips found.", "No se encontraron viajes.")}
         </p>
       ) : (
       <div className="gridDisplay">

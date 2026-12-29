@@ -8,6 +8,7 @@ import { firebaseFetchPost } from "../redux/firebase.js";
 import { Helmet } from "react-helmet";
 import { botSafeImageSrc, withBotSafeImages } from "../bot.js";
 import NotFoundPage from "./not-found.component.js";
+import { t } from "../i18n";
 
 function withLazyImages(html) {
   const withLazy = html.replace(
@@ -31,7 +32,7 @@ const TripPage = () => {
   if (isLoading || isFetching) return <LoadingContainer />;
   if (!data) {
     if (data === null) return <NotFoundPage />;
-    return <p role="alert">{language === "ru" ? "Ошибка загрузки" : "Could not load page"}</p>;
+    return <p role="alert">{t(language, "Ошибка загрузки", "Could not load page", "No se pudo cargar la página")}</p>;
   }
 
   if (data.post_type !== "trip") {

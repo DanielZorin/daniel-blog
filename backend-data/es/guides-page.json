@@ -1,0 +1,117 @@
+{
+  "regions": [
+    {
+      "name": "Europa",
+      "image": "https://photos.jfaranime.workers.dev/new-lj-images-04/Porto_2024_040.jpg",
+      "countries": [
+        {"name": "Albania", "link": "post/guide-albania"},
+        {"name": "Alemania", "link": "post/guide-germany"},
+        {"name": "Austria", "link": "post/guide-austria"},
+        {"name": "Benelux", "link": "post/guide-benelux"},
+        {"name": "Dinamarca", "link": "post/guide-denmark"},
+        {"name": "España", "link": "post/guide-spain"},
+        {"name": "Francia", "link": "post/guide-france"},
+        {"name": "Hungría", "link": "post/guide-hungary"},
+        {"name": "Irlanda", "link": "post/guide-ireland"},
+        {"name": "Italia", "link": "post/guide-italy"},
+        {"name": "Portugal", "link": "post/guide-portugal"},
+        {"name": "Reino Unido", "link": "post/guide-uk"},
+        {"name": "Rumanía", "link": "post/guide-romania"},
+        {"name": "Suiza", "link": "post/guide-switzerland"}
+      ]
+    },
+    {
+      "name": "Oriente Medio",
+      "image": "https://photos.jfaranime.workers.dev/new-lj-images-03/Babylon_091.jpg",
+      "countries": [
+        {"name": "Arabia Saudita", "link": "post/guide-saudi"},
+        {"name": "Armenia", "link": "post/guide-armenia"},
+        {"name": "EAU y Omán", "link": "post/guide-oman"},
+        {"name": "Georgia", "link": "post/guide-georgia"},
+        {"name": "Irak", "link": "post/guide-iraq"},
+        {"name": "Irán", "link": "post/guide-iran"},
+        {"name": "Líbano", "link": "post/guide-lebanon"},
+        {"name": "Pakistán", "link": "post/guide-pakistan"},
+        {"name": "Turquía", "link": "post/guide-turkey"}
+      ]
+    },
+    {
+      "name": "Asia",
+      "image": "https://photos.jfaranime.workers.dev/new-lj-images-03/Cameron_Highland_2023_205.jpg",
+      "countries": [
+        {"name": "Bangladés", "link": "post/guide-bangladesh"},
+        {"name": "Camboya", "link": "post/guide-cambodia"},
+        {"name": "China", "link": "post/guide-china"},
+        {"name": "Corea del Sur", "link": "post/guide-south-korea"},
+        {"name": "Filipinas", "link": "post/guide-philippines"},
+        {"name": "Hong Kong", "link": "post/guide-hong-kong"},
+        {"name": "India", "link": "post/guide-india"},
+        {"name": "Indonesia", "link": "post/guide-indonesia"},
+        {"name": "Japón", "link": "post/guide-japan"},
+        {"name": "Laos", "link": "post/guide-laos"},
+        {"name": "Malasia", "link": "post/guide-malaysia"},
+        {"name": "Mongolia", "link": "post/guide-mongolia"},
+        {"name": "Myanmar", "link": "post/guide-myanmar"},
+        {"name": "Nepal", "link": "post/guide-nepal"},
+        {"name": "Singapur", "link": "post/guide-singapore"},
+        {"name": "Sri Lanka y Maldivas", "link": "post/guide-sri-lanka"},
+        {"name": "Tailandia", "link": "post/guide-thailand"},
+        {"name": "Taiwán", "link": "post/guide-taiwan"},
+        {"name": "Timor Oriental", "link": "post/guide-east-timor"},
+        {"name": "Vietnam", "link": "post/guide-vietnam"}
+      ]
+    },
+    {
+      "name": "África",
+      "image": "https://photos.jfaranime.workers.dev/new-lj-images-04/Pilanesberg_034.jpg",
+      "countries": [
+        {"name": "Angola", "link": "post/guide-angola"},
+        {"name": "Camerún", "link": "post/guide-cameroon"},
+        {"name": "Etiopía y Somalia", "link": "post/guide-ethiopia"},
+        {"name": "Kenia", "link": "post/guide-kenya"},
+        {"name": "Namibia", "link": "post/guide-namibia"},
+        {"name": "Senegal, Gambia, Cabo Verde", "link": "post/guide-senegal"},
+        {"name": "Sudáfrica", "link": "post/guide-south-africa"},
+        {"name": "Tanzania", "link": "post/guide-tanzania"},
+        {"name": "Uganda, Ruanda, Burundi", "link": "post/guide-uganda"},
+        {"name": "Zimbabue, Zambia, Botsuana, Mozambique, Esuatini", "link": "post/guide-zimbabwe"}
+      ]
+    },
+    {
+      "name": "América del Norte",
+      "image": "https://photos.jfaranime.workers.dev/new-lj-images-02/New_York_2022_227.jpg",
+      "countries": [
+        {"name": "Estados Unidos", "link": "post/guide-usa"},
+        {"name": "Canadá", "link": "post/guide-canada"},
+        {"name": "México", "link": "post/guide-mexico"},
+        {"name": "República Dominicana", "link": "post/guide-dominicana"},
+        {"name": "América Central", "link": "post/guide-panama", "additional_info": "Belice, Guatemala, El Salvador, Honduras, Nicaragua, Costa Rica, Panamá"},
+        {"name": "Islas del Caribe", "link": "post/guide-caribbean", "additional_info": "San Cristóbal y Nieves, Antigua y Barbuda, Dominica, Santa Lucía, Barbados, San Vicente y las Granadinas, Granada, Trinidad y Tobago, Bahamas, Jamaica, Haití, Guadalupe, Martinica, Sint Maarten, San Martín, Islas Vírgenes de EE. UU., Puerto Rico, Curazao"}
+      ]
+    },
+    {
+      "name": "América del Sur",
+      "image": "https://photos.jfaranime.workers.dev/exportbig/Rio_de_Janeiro_2021_0618.jpg",
+      "countries": [
+        {"name": "Argentina", "link": "post/guide-argentina"},
+        {"name": "Bolivia", "link": "post/guide-bolivia"},
+        {"name": "Brasil", "link": "post/guide-brazil"},
+        {"name": "Chile", "link": "post/guide-chile"},
+        {"name": "Colombia", "link": "post/guide-colombia"},
+        {"name": "Ecuador", "link": "post/guide-ecuador"},
+        {"name": "Paraguay", "link": "post/guide-paraguay"},
+        {"name": "Perú", "link": "post/guide-peru"},
+        {"name": "Uruguay", "link": "post/guide-uruguay"}
+      ]
+    },
+    {
+      "name": "Oceanía",
+      "image": "https://photos.jfaranime.workers.dev/exportbig/Perth_117.jpg",
+      "countries": [
+        {"name": "Australia", "link": "post/guide-australia"},
+        {"name": "Nueva Zelanda", "link": "post/guide-new-zealand"},
+        {"name": "Oceanía", "link": "post/guide-oceania", "additional_info": "Fiyi, Tonga, Samoa, Vanuatu, Nueva Caledonia, Islas Cook, Polinesia Francesa, Guam, Islas Marianas del Norte"}
+      ]
+    }
+  ]
+}

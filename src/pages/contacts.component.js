@@ -1,13 +1,14 @@
 import React from "react";
 import "./contacts.style.scss";
 import useLanguage from "../redux/use-language";
+import { t } from "../i18n";
 
 const Contacts = () => {
   const { language: lang } = useLanguage();
 
   return (
     <div className="sidebar-contacts flex flex-col">
-      <div className="sidebar-section-title">{lang === "ru" ? "Контакты" : "Contacts"}</div>
+      <div className="sidebar-section-title">{t(lang, "Контакты", "Contacts", "Contacto")}</div>
       <link
         rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"

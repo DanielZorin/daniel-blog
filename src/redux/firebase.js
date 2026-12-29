@@ -37,6 +37,7 @@ export const firebaseFetchPostFeed = async (lang, page, per_page = 10) => {
   const totalPosts = await get(child(dbRef, `${lang}/post-count`)).then(
     (snapshot) => snapshot.val()
   );
+  if (!totalPosts) return { totalPosts: 0, totalPages: 0, posts: [] };
   const totalPages = Math.ceil(totalPosts / per_page);
   const postsRef = ref(database, `${lang}/posts`);
 

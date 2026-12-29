@@ -10,7 +10,7 @@ const DATA = path.join(ROOT, "backend-data");
 const BUILD = path.join(ROOT, "build");
 const SITE = "https://danielzorin.mywire.org";
 const SITE_NAME = "Daniel A. Zorin";
-const LANGUAGES = ["en", "ru"];
+const LANGUAGES = ["en", "ru", "es"];
 const ROUTES = ["post", "trip"];
 const DESCRIPTION_LENGTH = 200;
 
@@ -132,24 +132,22 @@ function readGuide(file, title) {
 function collectPosts() {
   const posts = new Map();
   for (const lang of LANGUAGES) {
-    const dir = path.join(DATA, `trip-${lang}`);
-    for (const name of fs.readdirSync(dir)) {
-      if (!name.endsWith(".html")) continue;
-      const post = readTrip(path.join(dir, name));
-      if (post) posts.set(`${lang}/${name.slice(0, -5)}`, { lang, slug: name.slice(0, -5), ...post });
+    const dir = path.join(DATA, lang, "trips");
+    if (fs.existsSync(dir)) {
+      for (const name of fs.readdirSync(dir)) {
+        if (!name.endsWith(".html")) continue;
+        const post = readTrip(path.join(dir, name));
+        if (post) posts.set(`${lang}/${name.slice(0, -5)}`, { lang, slug: name.slice(0, -5), ...post });
+      }
     }
-  }
 
-  const guides = JSON.parse(fs.readFileSync(path.join(DATA, "all_posts.json"), "utf8"));
-  for (const [key, guide] of Object.entries(guides)) {
-    const lang = guide.language;
-    const file = path.join(DATA, "guides", `${key}.html`);
-    if (!LANGUAGES.includes(lang) || !key.startsWith(`${lang}-`) || !fs.existsSync(file)) {
-      continue;
+    const guides = JSON.parse(fs.readFileSync(path.join(DATA, lang, "guides.json"), "utf8"));
+    for (const [slug, guide] of Object.entries(guides)) {
+      const file = path.join(DATA, lang, "guides", `${slug}.html`);
+      if (!fs.existsSync(file)) continue;
+      const post = readGuide(file, guide.title);
+      if (post.title) posts.set(`${lang}/${slug}`, { lang, slug, ...post });
     }
-    const slug = key.slice(lang.length + 1);
-    const post = readGuide(file, guide.title);
-    if (post.title) posts.set(`${lang}/${slug}`, { lang, slug, ...post });
   }
   return [...posts.values()];
 }

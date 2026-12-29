@@ -5,11 +5,17 @@ import { LoadingContainer } from "../components/loading-container";
 import { firebaseFetchAllPostsForSearch, firebaseFetchContents, firebaseFetchPage } from "../redux/firebase";
 import { buildIndex, matches } from "../search-index";
 import { cardPreviewSrc } from "../card-preview";
+import { t } from "../i18n";
 
 const russian = {
   Europe: "Европа", Asia: "Азия", Africa: "Африка", Oceania: "Океания",
   "North America": "Северная Америка", "South America": "Южная Америка",
   trip: "Путевые заметки", guide: "Обзоры", other: "Другое",
+};
+const spanish = {
+  Europe: "Europa", Asia: "Asia", Africa: "África", Oceania: "Oceanía",
+  "North America": "América del Norte", "South America": "América del Sur",
+  trip: "Notas de viaje", guide: "Guías", other: "Otros",
 };
 const english = { trip: "Travel notes", guide: "Guides", other: "Other" };
 
@@ -30,8 +36,7 @@ function snippet(entry, term) {
 
 export default function SearchPage() {
   const { lang, query } = useParams();
-  const ru = lang === "ru";
-  const labels = ru ? russian : english;
+  const labels = t(lang, russian, english, spanish);
   const [params, setParams] = useSearchParams();
   const filters = Object.fromEntries(params);
   const term = (filters.q ?? query ?? "").trim();
@@ -46,7 +51,7 @@ export default function SearchPage() {
     staleTime: 5 * 60 * 1000,
   });
   if (isLoading) return <LoadingContainer />;
-  if (isError) return <p role="alert">{ru ? "Ошибка загрузки поиска." : "Could not load search data."}</p>;
+  if (isError) return <p role="alert">{t(lang, "Ошибка загрузки поиска.", "Could not load search data.", "No se pudieron cargar los datos de búsqueda.")}</p>;
 
   const change = (key, value) => {
     const next = new URLSearchParams(params);
@@ -66,35 +71,35 @@ export default function SearchPage() {
   const select = (key, label, options) => (
     <label>{label}
       <select value={filters[key] || ""} onChange={e => change(key, e.target.value)}>
-        <option value="">{ru ? "Все" : "All"}</option>
+        <option value="">{t(lang, "Все", "All", "Todos")}</option>
         {options.map(value => <option key={value} value={value}>{labels[value] || value}</option>)}
       </select>
     </label>
   );
   return (
     <section className="search-results">
-      <h1 className="page-title mb-4">{ru ? "Поиск" : "Search"}</h1>
+      <h1 className="page-title mb-4">{t(lang, "Поиск", "Search", "Búsqueda")}</h1>
       <div className="card search-filters">
-        <label className="search-keywords">{ru ? "Ключевые слова" : "Keywords"}
+        <label className="search-keywords">{t(lang, "Ключевые слова", "Keywords", "Palabras clave")}
           <input type="search" value={filters.q ?? query ?? ""} onChange={e => change("q", e.target.value)} />
         </label>
-        {select("type", ru ? "Тип записи" : "Post type", ["trip", "guide", "other"])}
-        {select("continent", ru ? "Континент" : "Continent", values(index.map(p => p.continent)))}
-        {select("country", ru ? "Страна" : "Country", values(regional.map(p => p.country)))}
-        {select("city", ru ? "Город" : "City", values(local.flatMap(p => p.cities)))}
-        {select("year", ru ? "Год" : "Year", values(index.map(p => p.date.slice(0,4))).reverse())}
+        {select("type", t(lang, "Тип записи", "Post type", "Tipo de publicación"), ["trip", "guide", "other"])}
+        {select("continent", t(lang, "Континент", "Continent", "Continente"), values(index.map(p => p.continent)))}
+        {select("country", t(lang, "Страна", "Country", "País"), values(regional.map(p => p.country)))}
+        {select("city", t(lang, "Город", "City", "Ciudad"), values(local.flatMap(p => p.cities)))}
+        {select("year", t(lang, "Год", "Year", "Año"), values(index.map(p => p.date.slice(0,4))).reverse())}
         {["from","to"].map(key => (
-          <label key={key}>{key === "from" ? (ru ? "С" : "From") : (ru ? "По" : "To")}
+          <label key={key}>{key === "from" ? (t(lang, "С", "From", "Desde")) : (t(lang, "По", "To", "Hasta"))}
             <input type="date" value={filters[key] || ""} onChange={e => change(key, e.target.value)} />
           </label>
         ))}
-        {transport.length > 0 && select("transport", ru ? "Транспорт" : "Transport", transport)}
+        {transport.length > 0 && select("transport", t(lang, "Транспорт", "Transport", "Transporte"), transport)}
       </div>
       <div className="flex justify-between my-4">
-        <span role="status">{ru ? "Найдено" : "Results"} · {results.length}</span>
-        <Link className="tripLink" to={`/${lang}/search`}>{ru ? "Сбросить" : "Clear all"}</Link>
+        <span role="status">{t(lang, "Найдено", "Results", "Resultados")} · {results.length}</span>
+        <Link className="tripLink" to={`/${lang}/search`}>{t(lang, "Сбросить", "Clear all", "Borrar todo")}</Link>
       </div>
-      {!results.length && <p>{ru ? "Ничего не найдено." : "No results found."}</p>}
+      {!results.length && <p>{t(lang, "Ничего не найдено.", "No results found.", "No se encontraron resultados.")}</p>}
       <ul className="space-y-4">
         {results.slice(0,limit).map(entry => (
           <li key={entry.id}>
@@ -110,7 +115,7 @@ export default function SearchPage() {
         ))}
       </ul>
       {results.length > limit && <button className="tripLink my-4" onClick={() => change("limit", limit + 20)}>
-        {ru ? "Показать ещё" : "Show more"}
+        {t(lang, "Показать ещё", "Show more", "Mostrar más")}
       </button>}
     </section>
   );

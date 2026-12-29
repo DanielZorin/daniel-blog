@@ -4,13 +4,13 @@ import { useQuery } from "@tanstack/react-query";
 import { firebaseFetchContents } from "../redux/firebase";
 import { cardPreviewSrc } from "../card-preview";
 import "./trip-tools.css";
+import { t } from "../i18n";
 
 export function ReadingTools({ article, language }) {
   const [progress, setProgress] = useState(0);
   const [showTop, setShowTop] = useState(false);
   const navigation = useNavigationType();
   const { hash } = useLocation();
-  const ru = language === "ru";
 
   useLayoutEffect(() => {
     const element = article.current;
@@ -49,11 +49,11 @@ export function ReadingTools({ article, language }) {
   return (
     <>
       <div className="reading-progress" role="progressbar" aria-valuenow={progress}
-        aria-label={ru ? "Прогресс чтения" : "Reading progress"}
+        aria-label={t(language, "Прогресс чтения", "Reading progress", "Progreso de lectura")}
         style={{ transform: "scaleX(" + progress / 100 + ")" }} />
       {showTop && (
         <button type="button" className="reading-top" onClick={backToTop}>
-          ↑ {ru ? "Наверх" : "Back to top"}
+          ↑ {t(language, "Наверх", "Back to top", "Volver arriba")}
         </button>
       )}
     </>
@@ -79,21 +79,20 @@ export function TripNavigation({ tripId, language }) {
     country && (entry.country_eng || entry.country_rus) === country &&
     ![tripId, older?.id, newer?.id].includes(entry.id)
   ).slice(0, 3);
-  const ru = language === "ru";
   const path = entry => "/" + language + "/" + entry.link;
 
   return (
-    <nav className="trip-navigation" aria-label={ru ? "Другие поездки" : "More trips"}>
+    <nav className="trip-navigation" aria-label={t(language, "Другие поездки", "More trips", "Más viajes")}>
       <div className="trip-neighbors">
         {older && <Link to={path(older)} rel="prev" className="card">
-          <span>← {ru ? "Предыдущая поездка" : "Previous trip"}</span>{older.name}
+          <span>← {t(language, "Предыдущая поездка", "Previous trip", "Viaje anterior")}</span>{older.name}
         </Link>}
         {newer && <Link to={path(newer)} rel="next" className="card">
-          <span>{ru ? "Следующая поездка" : "Next trip"} →</span>{newer.name}
+          <span>{t(language, "Следующая поездка", "Next trip", "Viaje siguiente")} →</span>{newer.name}
         </Link>}
       </div>
       {related.length > 0 && <>
-        <h2>{ru ? "Похожие поездки" : "Related trips"}</h2>
+        <h2>{t(language, "Похожие поездки", "Related trips", "Viajes relacionados")}</h2>
         <div className="trip-related">
           {related.map(entry => (
             <Link key={entry.id} to={path(entry)} className="card">

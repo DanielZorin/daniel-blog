@@ -3,6 +3,7 @@ import "./header.style.scss";
 import { NavLink, Link } from "react-router-dom";
 import LanguageSwitcher from "./language-switcher.component.js";
 import useLanguage from "../redux/use-language.js";
+import { t } from "../i18n";
 
 function Header() {
   const { language } = useLanguage();
@@ -18,7 +19,7 @@ function Header() {
         <Link className="site-brand" to={language ? addLang("") : "/"}>
           <span className="site-brand-name">Daniel A. Zorin</span>
           <span className="site-brand-tag">
-            {lang === "ru" ? "Путевые заметки" : "Travel notes"}
+            {t(lang, "Путевые заметки", "Travel notes", "Notas de viaje")}
           </span>
         </Link>
         <LanguageSwitcher />
@@ -26,27 +27,27 @@ function Header() {
       <nav className="nav-main">
         <div className="nav-item">
           <NavLink className="menuLink" to={addLang("")} end>
-            {lang === "ru" ? "Главная" : "Home"}
+            {t(lang, "Главная", "Home", "Inicio")}
           </NavLink>
         </div>
         <div className="nav-item">
           <NavLink className="menuLink" to={addLang("/history")}>
-            {lang === "ru" ? "Хронология" : "History"}
+            {t(lang, "Хронология", "History", "Historial")}
           </NavLink>
         </div>
         <div className="nav-item">
           <NavLink className="menuLink" to={addLang("/list")}>
-            {lang === "ru" ? "Страны" : "Countries"}
+            {t(lang, "Страны", "Countries", "Países")}
           </NavLink>
         </div>
         <div className="nav-item">
           <NavLink className="menuLink" to={addLang("/guides")}>
-            {lang === "ru" ? "Обзоры" : "Guides"}
+            {t(lang, "Обзоры", "Guides", "Guías")}
           </NavLink>
         </div>
         <div className="nav-item">
           <NavLink className="menuLink" to={addLang("/stats")}>
-            {lang === "ru" ? "Статистика" : "Stats"}
+            {t(lang, "Статистика", "Stats", "Estadísticas")}
           </NavLink>
         </div>
       </nav>

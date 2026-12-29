@@ -32,6 +32,10 @@ function LanguageSwitcher() {
             <Link className="menuLink lang-flag" to={langLink("ru")} onClick={(e) => switchToLanguage('ru', e)} aria-label="Русский" title="Русский">
                 <img src="https://flagcdn.com/w40/ru.png" alt="" width="24" height="18" className="lang-flag-img" />
             </Link>
+            <span className="lang-sep" aria-hidden="true"> </span>
+            <Link className="menuLink lang-flag" to={langLink("es")} onClick={(e) => switchToLanguage('es', e)} aria-label="Español" title="Español">
+                <img src="https://flagcdn.com/w40/es.png" alt="" width="24" height="18" className="lang-flag-img" />
+            </Link>
         </div>
     );
 }

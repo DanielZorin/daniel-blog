@@ -23,14 +23,14 @@ class PhotoDimensionsTest(unittest.TestCase):
             sizes = json.loads(report.read_text())
             self.assertEqual(sizes, {"exportbig/my photo.png": {"width": 200, "height": 200}})
             self.assertEqual(source.read_bytes(), image.read_bytes())
-            for section in ("trip-en", "trip-ru", "guides"):
+            for section in ("en/trips", "ru/trips", "ru/guides"):
                 dest = root / section
-                dest.mkdir()
+                dest.mkdir(parents=True)
                 (dest / "test.html").write_bytes(
                     f'<img src="{PREFIX}exportbig/my%20photo.png" width="800"/>\r\n'.encode())
             self.assertEqual(update_html(sizes, root), 3)
             self.assertEqual(update_html(sizes, root), 0)
-            html = (root / "trip-en/test.html").read_bytes()
+            html = (root / "en/trips/test.html").read_bytes()
             self.assertIn(b'width="200" height="200"', html)
             self.assertTrue(html.endswith(b"\r\n"))
 

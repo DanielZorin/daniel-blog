@@ -1,0 +1,346 @@
+{
+    "guide-germany": {
+        "date": "11/01/2023",
+        "title": "Germany travel guide"
+    },
+    "guide-italy": {
+        "date": "10/02/2023",
+        "title": "Italy travel guide"
+    },
+    "guide-austria": {
+        "date": "09/15/2023",
+        "title": "Austria travel guide"
+    },
+    "guide-pakistan": {
+        "date": "08/27/2023",
+        "title": "Pakistan travel guide"
+    },
+    "guide-georgia": {
+        "date": "11/14/2023",
+        "title": "Georgia travel guide"
+    },
+    "guide-armenia": {
+        "date": "08/02/2023",
+        "title": "Armenia travel guide"
+    },
+    "guide-oman": {
+        "date": "03/31/2023",
+        "title": "UAE and Oman travel guide"
+    },
+    "new-year-2022": {
+        "date": "12/31/2022",
+        "title": "Review of year 2022"
+    },
+    "guide-saudi": {
+        "date": "12/20/2022",
+        "title": "Saudi Arabia travel guide"
+    },
+    "guide-lebanon": {
+        "date": "11/27/2022",
+        "title": "Lebanon travel guide"
+    },
+    "guide-iran": {
+        "date": "09/18/2022",
+        "title": "Iran travel guide"
+    },
+    "guide-caribbean": {
+        "date": "05/21/2022",
+        "title": "Caribbean islands travel guide"
+    },
+    "guide-turkey": {
+        "date": "01/28/2022",
+        "title": "Turkey travel guide"
+    },
+    "new-year-2021": {
+        "date": "12/29/2021",
+        "title": "Review of year 2021"
+    },
+    "guide-panama": {
+        "date": "11/16/2021",
+        "title": "Central America travel guide"
+    },
+    "guide-romania": {
+        "date": "11/11/2021",
+        "title": "Romania travel guide"
+    },
+    "guide-brazil": {
+        "date": "06/17/2021",
+        "title": "Brazil travel guide"
+    },
+    "guide-bolivia": {
+        "date": "04/22/2021",
+        "title": "Bolivia travel guide"
+    },
+    "new-year-2020": {
+        "date": "12/31/2020",
+        "title": "Review of year 2020"
+    },
+    "guide-usa": {
+        "date": "02/22/2020",
+        "title": "United States of America travel guide"
+    },
+    "guide-oceania": {
+        "date": "02/09/2020",
+        "title": "Oceania travel guide"
+    },
+    "new-year-2019": {
+        "date": "12/30/2019",
+        "title": "Review of year 2019"
+    },
+    "guide-uk": {
+        "date": "10/18/2019",
+        "title": "United Kingdom travel guide"
+    },
+    "guide-ireland": {
+        "date": "09/06/2019",
+        "title": "Ireland travel guide"
+    },
+    "guide-australia": {
+        "date": "04/27/2019",
+        "title": "Australia travel guide"
+    },
+    "guide-new-zealand": {
+        "date": "04/13/2019",
+        "title": "New Zealand travel guide"
+    },
+    "guide-canada": {
+        "date": "03/13/2019",
+        "title": "Canada travel guide"
+    },
+    "new-year-2018": {
+        "date": "12/31/2018",
+        "title": "Review of year 2018"
+    },
+    "new-year-2017": {
+        "date": "12/30/2017",
+        "title": "Review of year 2017"
+    },
+    "guide-japan": {
+        "date": "12/19/2017",
+        "title": "Japan travel guide"
+    },
+    "guide-india": {
+        "date": "08/11/2017",
+        "title": "India travel guide"
+    },
+    "guide-nepal": {
+        "date": "07/02/2017",
+        "title": "Nepal travel guide"
+    },
+    "guide-bangladesh": {
+        "date": "06/27/2017",
+        "title": "Bangladesh travel guide"
+    },
+    "new-year-2016": {
+        "date": "12/30/2016",
+        "title": "Review of year 2016"
+    },
+    "guide-dominicana": {
+        "date": "11/30/2016",
+        "title": "Dominican republic travel guide"
+    },
+    "guide-gibraltar": {
+        "date": "08/26/2016",
+        "title": "Western Europe travel guide"
+    },
+    "guide-sri-lanka": {
+        "date": "07/19/2016",
+        "title": "Sri Lanka & Maldives travel guide"
+    },
+    "guide-indonesia": {
+        "date": "06/18/2016",
+        "title": "Indonesia travel guide"
+    },
+    "guide-east-timor": {
+        "date": "05/19/2016",
+        "title": "East Timor travel guide"
+    },
+    "guide-singapore": {
+        "date": "04/27/2016",
+        "title": "Singapore travel guide"
+    },
+    "guide-malaysia": {
+        "date": "04/19/2016",
+        "title": "Malaysia travel guide"
+    },
+    "guide-myanmar": {
+        "date": "02/14/2016",
+        "title": "Myanmar travel guide"
+    },
+    "guide-laos": {
+        "date": "01/17/2016",
+        "title": "Laos travel guide"
+    },
+    "guide-cambodia": {
+        "date": "01/04/2016",
+        "title": "Cambodia travel guide"
+    },
+    "new-year-2015": {
+        "date": "12/30/2015",
+        "title": "Review of year 2015"
+    },
+    "guide-thailand": {
+        "date": "10/29/2015",
+        "title": "Thailand travel guide"
+    },
+    "guide-vietnam": {
+        "date": "08/24/2015",
+        "title": "Vietnam travel guide"
+    },
+    "guide-hong-kong": {
+        "date": "08/11/2015",
+        "title": "Hong Kong travel guide"
+    },
+    "guide-taiwan": {
+        "date": "07/30/2015",
+        "title": "Taiwan travel guide"
+    },
+    "guide-philippines": {
+        "date": "07/17/2015",
+        "title": "Philippines travel guide"
+    },
+    "guide-south-korea": {
+        "date": "06/20/2015",
+        "title": "South Korea travel guide"
+    },
+    "guide-china": {
+        "date": "05/02/2015",
+        "title": "China travel guide"
+    },
+    "guide-mongolia": {
+        "date": "01/15/2015",
+        "title": "Mongolia & Siberia travel guide"
+    },
+    "new-year-2014": {
+        "date": "12/31/2014",
+        "title": "Review of year 2014"
+    },
+    "guide-mexico": {
+        "date": "12/02/2014",
+        "title": "Mexico travel guide"
+    },
+    "new-year-2013": {
+        "date": "12/30/2013",
+        "title": "Review of year 2013"
+    },
+    "new-year-2023": {
+        "date": "12/30/2023",
+        "title": "Review of year 2023"
+    },
+    "guide-iraq": {
+        "date": "11/12/2023",
+        "title": "Iraq travel guide"
+    },
+    "guide-hungary": {
+        "date": "02/28/2024",
+        "title": "Hungary travel guide"
+    },
+    "guide-south-africa": {
+        "date": "02/01/2024",
+        "title": "South Africa travel guide"
+    },
+    "guide-denmark": {
+        "date": "12/12/2023",
+        "title": "Denmark travel guide"
+    },
+    "guide-spain": {
+        "date": "12/09/2023",
+        "title": "Spain travel guide"
+    },
+    "guide-zimbabwe": {
+        "date": "02/13/2024",
+        "title": "Zimbabwe, Zambia, Botswana, Mozambique, Eswatini travel guide"
+    },
+    "guide-france": {
+        "date": "04/10/2024",
+        "title": "France travel guide"
+    },
+    "guide-benelux": {
+        "date": "04/11/2024",
+        "title": "Belgium, Netherlands, Luxembourg travel guide"
+    },
+    "guide-ethiopia": {
+        "date": "07/16/2024",
+        "title": "Ethiopia and Somalia travel guide"
+    },
+    "guide-uganda": {
+        "date": "07/20/2024",
+        "title": "Uganda, Rwanda, Burundi travel guide"
+    },
+    "guide-kenya": {
+        "date": "07/25/2024",
+        "title": "Kenya travel guide"
+    },
+    "guide-tanzania": {
+        "date": "07/31/2024",
+        "title": "Tanzania travel guide"
+    },
+    "guide-cameroon": {
+        "date": "08/03/2024",
+        "title": "Cameroon travel guide"
+    },
+    "guide-senegal": {
+        "date": "08/10/2024",
+        "title": "Senegal, Gambia, Cabo Verde travel guide"
+    },
+    "guide-albania": {
+        "date": "08/19/2024",
+        "title": "Albania travel guide"
+    },
+    "guide-portugal": {
+        "date": "08/13/2024",
+        "title": "Portugal travel guide"
+    },
+    "new-year-2024": {
+        "date": "12/31/2024",
+        "title": "Review of year 2024"
+    },
+    "new-year-2025": {
+        "date": "12/31/2025",
+        "title": "Review of year 2025"
+    },
+    "new-year-2026": {
+        "date": "12/31/2026",
+        "title": "Review of year 2026"
+    },
+    "guide-switzerland": {
+        "date": "06/01/2026",
+        "title": "Switzerland travel guide"
+    },
+    "guide-argentina": {
+        "date": "06/03/2020",
+        "title": "Argentina travel guide"
+    },
+    "guide-chile": {
+        "date": "06/03/2020",
+        "title": "Chile travel guide"
+    },
+    "guide-uruguay": {
+        "date": "06/03/2020",
+        "title": "Uruguay travel guide"
+    },
+    "guide-paraguay": {
+        "date": "06/03/2020",
+        "title": "Paraguay travel guide"
+    },
+    "guide-angola": {
+        "date": "06/03/2026",
+        "title": "Angola travel guide"
+    },
+    "guide-namibia": {
+        "date": "06/12/2026",
+        "title": "Namibia travel guide"
+    },
+    "guide-peru": {
+        "date": "07/30/2026",
+        "title": "Peru travel guide"
+    },
+    "guide-ecuador": {
+        "date": "08/10/2026",
+        "title": "Ecuador travel guide"
+    },
+    "guide-colombia": {
+        "date": "08/16/2026",
+        "title": "Colombia travel guide"
+    }
+}

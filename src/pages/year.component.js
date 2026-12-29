@@ -27,7 +27,7 @@ const YearPage = () => {
       </Helmet>
       <h1 className="page-title mb-4">{year}</h1>
       <div className="gridDisplay">
-        {data
+        {(data || [])
           .filter((post) => post.year.toString() === year)
           .map((entry) => (
             <div className="tripCard">

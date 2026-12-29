@@ -9,6 +9,16 @@ from generate_sitemap import generate_sitemap
 
 links = {}
 
+LANGUAGES = ("ru", "en", "es")
+
+
+def data_path(lang, *parts):
+    return "/".join(("backend-data", lang) + parts)
+
+
+def html_files(folder):
+    return sorted(name for name in os.listdir(folder) if name.endswith(".html"))
+
 def get_final_date(s):
     months = {"января":1, "февраля":2, "марта":3, "апреля":4, "мая":5, "июня":6, "июля":7, "августа":8, "сентября":9, "октября":10, "ноября":11, "декабря":12}
     month_length = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
@@ -96,7 +106,7 @@ def get_final_date(s):
     
 
 def load_trip(name, lang="ru"):
-    fname = "backend-data/trip-" + lang + "/" + name
+    fname = data_path(lang, "trips", name)
     f = open(fname, "r", encoding="utf-8")
     #print(name)
     data = f.read().replace("<p/>", "</p>").replace("href=\"../", "href=\"../trip/")
@@ -172,8 +182,8 @@ def get_preview(trip, trip_data, bookmark=""):
     else:
         return images[0]["src"]
     
-def prepare_contents(trip_data, country_names, lang="ru"):
-    f = open("backend-data/index-" + lang + ".html", "r", encoding='utf-8')
+def prepare_contents(trip_data, country_names, lang="ru", fallback_trips=None):
+    f = open(data_path(lang, "index.html"), "r", encoding='utf-8')
     data = f.read()
     f.close()
     soup = BeautifulSoup(data, 'html.parser')
@@ -189,6 +199,7 @@ def prepare_contents(trip_data, country_names, lang="ru"):
                 if child.name == "a":
                     link = child["href"]
                     name = "".join([str(s) for s in child.contents]).strip()
+            slug = link.split("/")[1] if "/" in link else ""
             if "/" in link:
                 if not link.split("/")[1] in trip_data:
                     link = ""
@@ -199,6 +210,8 @@ def prepare_contents(trip_data, country_names, lang="ru"):
                 print(name)
             entry = {"year": cur_year, "name": name, "link": link, "id": link.split("/")[1] if link else "", "country_rus": country}
             entry["preview"] = get_preview(entry["id"], trip_data)
+            if fallback_trips and not link and slug in fallback_trips:
+                entry["preview"] = get_preview(slug, fallback_trips)
             try:
                 entry["country_eng"] = country_names[entry["country_rus"]]
             except Exception as e:
@@ -209,12 +222,13 @@ def prepare_contents(trip_data, country_names, lang="ru"):
     
     
 def prepare_list(lang = "ru"):
-    f = open("backend-data/country-list-" + lang + ".html", "r", encoding="utf-8")
+    f = open(data_path(lang, "country-list.html"), "r", encoding="utf-8")
     contents = f.read()
     f.close()
     soup = BeautifulSoup(contents, 'html.parser')
     names = {}
     result = []
+    collator = pyuca.Collator()
     for tag in soup:
         if tag.name == "div":
             for child in tag.children:
@@ -230,7 +244,6 @@ def prepare_list(lang = "ru"):
                 else:
                     if "," in child:
                         cities = child.split(",")
-                        collator = pyuca.Collator()
                         cities = sorted([s.strip() for s in cities], key=collator.sort_key)
                     elif child:
                         if child.strip():
@@ -238,7 +251,10 @@ def prepare_list(lang = "ru"):
             result.append({"eng_name": eng_name, "rus_name": rus_name, "cities": cities})
             #print(eng_name, cities)
     
-    result = sorted(result, key = lambda x: x["rus_name"])
+    if lang == "es":
+        result = sorted(result, key = lambda x: collator.sort_key(x["rus_name"]))
+    else:
+        result = sorted(result, key = lambda x: x["rus_name"])
     for link in links:
         contents = contents.replace(link, "<a href=\"" + links[link] + "\">" + link + "</a>")
         
@@ -247,18 +263,18 @@ def prepare_list(lang = "ru"):
     #f.close()  
     return names, result
 
-def prepare_all(lang = "ru"):
+def prepare_all(lang = "ru", fallback_trips=None):
     country_names, country_list = prepare_list(lang)
 
     trip_data = {}
-    dirname = "backend-data/trip-" + lang
+    dirname = data_path(lang, "trips")
     print("Preraping trip data " + lang)
-    for trip in tqdm.tqdm(sorted(os.listdir(dirname))):
+    for trip in tqdm.tqdm(html_files(dirname)):
         data = load_trip(trip, lang)
         index = trip.replace(".html", "")
         trip_data[index] = data  
         
-    entries = prepare_contents(trip_data, country_names, lang)
+    entries = prepare_contents(trip_data, country_names, lang, fallback_trips)
     
     cities = {}
     for e in entries[::-1]:
@@ -285,122 +301,68 @@ def prepare_all(lang = "ru"):
         "cities": cities
     }
 
+def read_json(lang, name):
+    with open(data_path(lang, name), "r", encoding="utf-8") as f:
+        return json.load(f)
+
+
+def build_posts(trips, langs=LANGUAGES):
+    """Return {'{lang}-{slug}': post}. Dates always come from the Russian trip."""
+    dates = {slug: get_final_date(post["dates"]).isoformat() for slug, post in trips["ru"].items()}
+    posts = {}
+    for lang in langs:
+        for slug, post in trips[lang].items():
+            post = dict(post)
+            post["id"] = slug
+            post["language"] = lang
+            post["date"] = dates[slug]
+            posts[lang + "-" + slug] = post
+
+        for slug, guide in read_json(lang, "guides.json").items():
+            try:
+                f = open(data_path(lang, "guides", slug + ".html"), "r", encoding="utf-8")
+            except OSError:
+                continue
+            post = dict(guide)
+            post["name"] = slug
+            post["language"] = lang
+            post["id"] = slug
+            post["post_type"] = "other"
+            post["date"] = datetime.datetime.strptime(post["date"], "%m/%d/%Y").date().isoformat()
+            with f:
+                post["content"] = f.read()
+            i = post["content"].find("<img")
+            i2 = post["content"][i+1:].find(">")
+            post["preview"] = post["content"][:i+i2+3]
+            posts[lang + "-" + slug] = post
+    return posts
+
+
 if __name__ == "__main__":
     cred = credentials.Certificate("google-key.json")
     firebase_admin.initialize_app(cred, {'databaseURL': 'https://homepage-d40ae.firebaseio.com/'})
 
     ref = db.reference("/")
-    for page in ["guides"]:
-        for language in ["en", "ru"]:
-            ref = db.reference("/" + language + "/")
-            f = open("backend-data/pages/" + page + "-" + language + ".json", "r", encoding="utf-8")
-            txt = json.loads(f.read())
-            ref.update({page: txt})    
+    trips = {}
+    for lang in LANGUAGES:
+        db.reference("/" + lang + "/").update({"guides": read_json(lang, "guides-page.json")})
 
-    data  = prepare_all("ru")
-        
-    db_all = {}
-    db_all["ru"] = dict(data)
-    
-    data  = prepare_all("en")
-    db_all["en"] = dict(data)
+    for lang in LANGUAGES:
+        data = prepare_all(lang, trips.get("ru") if lang == "es" else None)
+        trips[lang] = data.pop("trips")
+        lang_ref = db.reference("/" + lang + "/")
+        for k in data:
+            lang_ref.update({k: data[k]})
+        lang_ref.update({"plans": read_json(lang, "plans.json")})
 
-    #f = open("db.json", "w")
-    #f.write(json.dumps(db_all, indent=4))
-    #f.close()
+    posts = build_posts(trips)
 
-    data = db_all
-    data_ru = data["ru"]
-    data_en = data["en"]
-    #trips = data["trips"]
-    #del data["trips"]
-    del data["ru"]
-    del data["en"]
-    #ref.update(data)
-    '''ref.update({"trips": {}})
-    ref = db.reference("/trips/")
-    for trip in sorted(trips.keys()):
-        print(trip)
-        ref.update({trip: trips[trip]})'''
-    
-    trips_ru = data_ru["trips"]
-    trips_en = data_en["trips"]
-    del data_ru["trips"]
-    del data_en["trips"]
-    ref = db.reference("/ru/")
-    f = open("backend-data/plans-ru.json", "r", encoding="utf-8")
-    plans = json.loads(f.read())
-    f.close()
-    for k in data_ru:
-        ref.update({k: data_ru[k]})
-    ref.update({"plans": plans})
-    
-    ref = db.reference("/en/")
-    f = open("backend-data/plans-en.json", "r")
-    plans = json.loads(f.read())
-    f.close()
-    for k in data_en:
-        ref.update({k: data_en[k]})
-    ref.update({"plans": plans})
-    
-    ref.update({"ru/trips": {}})
-    ref.update({"en/trips": {}})
-    ref = db.reference("/ru/trips/")
-    '''print("Uploading to firebase ru")
-    for trip in tqdm.tqdm(sorted(trips_ru.keys())):
-        #print("ru ",  trip)
-        ref.update({trip: trips_ru[trip]})
-        pass
-        
-    ref = db.reference("/en/trips/")
-    print("Uploading to firebase en")
-    for trip in tqdm.tqdm(sorted(trips_en.keys())):
-        #print("en ",  trip)
-        ref.update({trip: trips_en[trip]})'''
-    
-    posts = {}
-    for trip in trips_ru.keys():
-        posts["ru-" + trip] = trips_ru[trip]
-        posts["ru-" + trip]["id"] = trip
-        posts["ru-" + trip]["language"] = "ru"
-        posts["ru-" + trip]["date"] = get_final_date(trips_ru[trip]["dates"]).isoformat()
-    for trip in trips_en.keys():
-        posts["en-" + trip] = trips_en[trip]
-        posts["en-" + trip]["id"] = trip
-        posts["en-" + trip]["language"] = "en"
-        posts["en-" + trip]["date"] = posts["ru-" + trip]["date"]
-    f = open("backend-data/all_posts.json", "r", encoding="utf-8")
-    guides = json.loads(f.read())
-    for guide in guides.keys():
-        post = guides[guide]
-        post["id"] = post["name"]
-        post["post_type"] = "other"
-        post["date"] = datetime.datetime.strptime(post["date"], "%m/%d/%Y").date().isoformat()
-        try:
-            f = open("backend-data/guides/" + guide + ".html", "r", encoding="utf-8")
-        except:
-            continue
-        post["content"] = f.read()
-        i = post["content"].find("<img")
-        i2 = post["content"][i+1:].find(">")
-        post["preview"] = post["content"][:i+i2+3]
-        posts[guide] = post
- 
-    
-    ref = db.reference("/posts/")
-    old_posts = ref.get()
-    if old_posts:
-        for key in old_posts.keys():
-            ref.child(key).delete()
-    #ref.delete()
-    ref = db.reference("/")
     ref.child('posts').delete()
-    ref.update({"ru/posts": {}})
-    ref.update({"en/posts": {}})
-    ref.update({"ru/post-count": len(posts) / 2})
-    ref.update({"en/post-count": len(posts) / 2})
+    for lang in LANGUAGES:
+        count = sum(1 for post in posts.values() if post["language"] == lang)
+        ref.update({lang + "/posts": {}, lang + "/post-count": count})
     for post in tqdm.tqdm(sorted(posts.keys())):
         key = posts[post]["language"] + "/posts/" + post
         ref.update({key: posts[post]})
-        
+
     generate_sitemap()

@@ -11,6 +11,11 @@
       "posts": {
         ".indexOn": ["date"]
       }
+    },
+    "es": {
+      "posts": {
+        ".indexOn": ["date"]
+      }
     }
   }
 }
